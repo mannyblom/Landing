@@ -218,8 +218,11 @@ export function initArchive(gsap) {
     updateCount();
   };
 
-  const open = (slug, tile, direct = false) => {
+  stage.addEventListener('blur', () => stage.removeAttribute('data-quiet-focus'));
+
+  const open = (slug, tile, event) => {
     if (dialog.open) return;
+    const direct = !event;
     if (!direct) history.pushState({ viewer: true }, '', projectHash(slug));
     // Desde Servicios se puede ver un ejemplo aunque el Archivo esté filtrado.
     order = links.filter((link) => direct || tile.dataset.example || !link.closest('[hidden]'))
@@ -233,6 +236,8 @@ export function initArchive(gsap) {
       }
     });
     fill(slug);
+    // Safari puede mostrar :focus-visible incluso cuando el foco viene de un clic.
+    stage.toggleAttribute('data-quiet-focus', direct || event.detail > 0);
     dialog.showModal();
     root.classList.add('viewer-open');
     measure();
@@ -274,13 +279,13 @@ export function initArchive(gsap) {
   links.forEach((link) => link.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // abrir en otra pestaña sigue yendo a la publicación
     e.preventDefault();
-    open(link.dataset.arch, link);
+    open(link.dataset.arch, link, e);
   }));
   document.querySelectorAll('[data-example]').forEach((link) => {
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !data[link.dataset.example]) return;
       e.preventDefault();
-      open(link.dataset.example, link);
+      open(link.dataset.example, link, e);
     });
   });
   // Un solo paso en el historial por visita al visor, incluso al cambiar de trabajo.
@@ -288,7 +293,7 @@ export function initArchive(gsap) {
     if (closing) return;
     const tile = links.find((link) => projectHash(link.dataset.arch) === location.hash);
     if (!tile) { close(); return; }
-    if (!dialog.open) open(tile.dataset.arch, tile, true);
+    if (!dialog.open) open(tile.dataset.arch, tile);
     else if (current !== tile.dataset.arch) fill(tile.dataset.arch);
   }
   const requestClose = () => {

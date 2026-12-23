@@ -1340,7 +1340,7 @@ html.viewer-open body { overflow: hidden; }
   scrollbar-width: none;
   outline: none;
 }
-.viewer__stage:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.viewer__stage:focus-visible:not([data-quiet-focus]) { outline: 2px solid var(--focus); outline-offset: -3px; }
 .viewer__stage::-webkit-scrollbar { display: none; }
 .viewer__slide {
   position: relative;
