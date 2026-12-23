@@ -2830,6 +2830,7 @@
   },
   "hielo-y-aventura": {
     "title": "Hielo y Aventura",
+    "role": "Filmación y edición",
     "kind": "Con Outdoor Partners · El Calafate",
     "year": 2024,
     "href": "https://www.instagram.com/p/C9dfBktRSIg/",
@@ -3744,16 +3745,23 @@
 <dialog class="viewer" aria-labelledby="viewer-title" data-viewer>
   <div class="viewer__in">
     <div class="wrap viewer__bar">
-      <p class="viewer__meta"><span data-v-year></span><span data-v-kind></span></p>
-      <h2 class="viewer__title" id="viewer-title" data-v-title></h2>
+      <p class="viewer__meta"><span data-v-year></span><span data-v-kind></span><span data-v-role></span></p>
+      <h2 class="viewer__title" aria-live="polite" id="viewer-title" data-v-title></h2>
       <button class="viewer__close" type="button" data-v-close>Cerrar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 2.5 7 7m0-7-7 7"/></svg></button>
     </div>
-    <div class="viewer__stage" data-v-stage tabindex="-1"></div>
+    <div class="viewer__stage" data-v-stage tabindex="0" role="region" aria-label="Piezas del proyecto. Usá las flechas para recorrerlas."></div>
     <div class="wrap viewer__foot">
       <div class="viewer__nav">
         <button type="button" class="viewer__arrow" data-v-prev aria-label="Pieza anterior"><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6H2M5.5 2.5 2 6l3.5 3.5"/></svg></button>
         <p class="viewer__count" data-v-count aria-live="polite"></p>
         <button type="button" class="viewer__arrow" data-v-next aria-label="Pieza siguiente"><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></button>
+      </div>
+      <div class="viewer__actions">
+        <button class="viewer__arrow" type="button" data-v-play hidden></button>
+        <button class="viewer__arrow" type="button" data-v-share title="Copiar enlace" aria-label="Copiar enlace del proyecto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 10l-3 3a4.24 4.24 0 006 6l3-3M16 14l3-3a4.24 4.24 0 00-6-6l-3 3"/></svg>
+        </button>
+        <span class="viewer__status" role="status" data-v-status></span>
       </div>
       <a class="viewer__link" data-v-link href="#" target="_blank" rel="noopener">Ver en Instagram<svg class="arrow arrow--out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
       <button type="button" class="viewer__next-work" data-v-next-work>Siguiente trabajo<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></button>

@@ -1298,9 +1298,10 @@ html.viewer-open body { overflow: hidden; }
   column-gap: 24px;
   padding: 24px 0 28px;
 }
-.viewer__meta { display: flex; gap: 12px; font-size: 13px; font-weight: 500; color: var(--dark-muted); }
+.viewer__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; overflow-wrap: anywhere; font-size: 13px; font-weight: 500; color: var(--dark-muted); }
 .viewer__meta span:empty { display: none; }
 .viewer__title {
+  overflow-wrap: anywhere;
   grid-column: 1;
   margin-top: 6px;
   font-size: clamp(30px, 3.6vw, 60px);
@@ -1328,6 +1329,7 @@ html.viewer-open body { overflow: hidden; }
 }
 .viewer__close svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .viewer__stage {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1338,6 +1340,7 @@ html.viewer-open body { overflow: hidden; }
   scrollbar-width: none;
   outline: none;
 }
+.viewer__stage:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
 .viewer__stage::-webkit-scrollbar { display: none; }
 .viewer__slide {
   position: relative;
@@ -1358,6 +1361,20 @@ html.viewer-open body { overflow: hidden; }
   justify-content: space-between;
   gap: 12px 32px;
   padding: 20px 0 calc(24px + env(safe-area-inset-bottom));
+}
+.viewer__actions { display: flex; gap: 8px; position: relative; }
+.viewer__arrow[hidden] { display: none; }
+.viewer__arrow[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+.viewer__status:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  white-space: nowrap;
+  background: var(--dark-raise);
+  color: var(--dark-ink);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  font-size: 14px;
 }
 .viewer__nav { display: flex; align-items: center; gap: 16px; }
 .viewer__arrow {
@@ -1398,9 +1415,21 @@ html.viewer-open body { overflow: hidden; }
   .viewer__next-work:hover .arrow { transform: translateX(3px); }
 }
 @media (max-width: 639px) {
-  .viewer__bar { padding: 16px 0 20px; }
+  .viewer__bar { padding: max(12px, env(safe-area-inset-top)) 0 14px; column-gap: 8px; }
+  .viewer__foot { gap: 4px 8px; padding-top: 12px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .viewer__nav { gap: 4px; }
+  .viewer__count { min-width: 4em; }
+  .viewer__link, .viewer__next-work { font-size: 13px; gap: 4px; }
+  .viewer__link svg, .viewer__next-work svg { display: none; }
   .viewer__stage { gap: 10px; }
   .viewer__next-work { margin-left: 0; }
+}
+
+@media (max-height: 480px) {
+  .viewer__bar, .viewer__foot { padding-block: 4px; gap: 0 10px; }
+  .viewer__title { font-size: 22px; margin-top: 2px; }
+  .viewer__nav { gap: 4px; }
+  .viewer__link, .viewer__next-work { font-size: 13px; }
 }
 
 /* ---------- Selector Film / Motion (en el encabezado de las dos páginas) ---------- */

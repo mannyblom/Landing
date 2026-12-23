@@ -31,12 +31,16 @@ export function initTransition(gsap) {
     }
   }
 
+  let leaving = false;
   // Salida.
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[data-wipe]');
     if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (!gsap || reduce.matches) return;
     e.preventDefault();
+    if (leaving) return;
+    leaving = true;
+    gsap.killTweensOf([layer, word]);
     const bg = link.dataset.wipe;
     const label = link.dataset.wipeLabel || (link.getAttribute('href') === '/' ? 'Film' : 'Motion');
     layer.style.background = bg;
@@ -51,6 +55,7 @@ export function initTransition(gsap) {
   // Volver con el botón "atrás" del navegador puede mostrar la página tapada desde la memoria: se limpia.
   window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
+    leaving = false;
     root.classList.remove('is-wiping');
     if (gsap) gsap.set([layer, word], { clearProps: 'all' });
     layer.style.background = '';

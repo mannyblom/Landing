@@ -15,9 +15,11 @@ export function initShowreelPlayback() {
     toggle.textContent = video.paused ? 'Reproducir' : 'Pausar';
   };
   const sync = () => {
-    if (!inView || userPaused) video.pause();
+    if (!inView || userPaused || document.hidden || document.querySelector('[data-viewer][open]')) video.pause();
     else video.play().catch(label);
   };
+  document.addEventListener('visibilitychange', sync);
+  document.querySelector('[data-viewer]')?.addEventListener('toggle', sync);
   video.addEventListener('play', label);
   video.addEventListener('pause', label);
   label();

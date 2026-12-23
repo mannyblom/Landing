@@ -61,13 +61,18 @@ export function initMarquee({ gsap, Observer, ScrollTrigger }) {
     x = loopAround(-loop, 0, x);
     track.style.transform = `translate3d(${(x * scale).toFixed(2)}px, 0, 0) scaleX(${scale.toFixed(4)})`;
   };
-  gsap.ticker.add(tick);
+  const setVisible = (active) => {
+    if (visible === active) return;
+    visible = active;
+    if (active) gsap.ticker.add(tick);
+    else gsap.ticker.remove(tick);
+  };
 
   const st = ScrollTrigger.create({
     trigger: footer,
     start: 'top bottom',
     end: 'bottom top',
-    onToggle: (self) => { visible = self.isActive; },
+    onToggle: (self) => setVisible(self.isActive),
     onUpdate: (self) => {
       if (dragging) return;
       const v = clamp(-MAX_THROW, MAX_THROW, -self.getVelocity() * 0.4);
@@ -75,7 +80,7 @@ export function initMarquee({ gsap, Observer, ScrollTrigger }) {
       if (Math.abs(v) > 60) dir = v < 0 ? -1 : 1;
     },
   });
-  visible = st.isActive;
+  setVisible(st.isActive);
 
   const observer = Observer.create({
     target: wrap,

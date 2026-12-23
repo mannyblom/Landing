@@ -23,6 +23,7 @@ assets/css/site.css        el sistema visual (colores, tipografía, espacios) y 
 assets/js/main.js          enciende el movimiento según pantalla y preferencias
 assets/js/hero.js          entrada del título y letras que responden al puntero
 assets/js/archive.js       sección Archivo: grilla por año y visor de cada trabajo
+assets/js/viewer-playback.js  reproducción y pausa de los clips visibles en el visor
 assets/archivo/            fotos y clips de cada trabajo, para el visor del Archivo
 assets/js/films.js         sección Films: carrete horizontal fijo en escritorio, fila deslizable en teléfono
 motion.html                la página de motion design (/motion): la de Film en negativo
@@ -89,6 +90,18 @@ En Film, agregá también `data-category="Moda"` u otro rubro junto a `data-arch
 El selector se arma a partir de esos valores. Mantené la misma escritura para evitar duplicados.
 En Servicios, `data-example` indica el identificador que abre el visor y `href` la publicación
 externa que se abre sin JavaScript.
+
+### Compartir y recorrer proyectos
+
+El botón de enlace del visor copia una dirección como `/#proyecto/hielo-y-aventura`
+o `/motion#proyecto/mobbex-2026`. Conservá los identificadores de trabajos ya compartidos.
+Para mostrar un crédito confirmado, agregá el campo opcional `"role": "Filmación y edición"`
+al proyecto en `archivo-data`. Si se omite, el visor no muestra ningún rol.
+
+Las flechas izquierda y derecha recorren las piezas. Inicio y Fin llevan a los extremos.
+Escape o Atrás cierran el visor al abrirlo desde la grilla. Al abrir un enlace directo,
+usá Cerrar o Escape para ir al Archivo. La pausa se conserva entre proyectos de la misma
+página. Con movimiento reducido, elegí Reproducir videos para iniciar los clips.
 
 ### Sumar un film
 

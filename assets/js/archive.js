@@ -1,3 +1,5 @@
+import { viewerPlayback } from './viewer-playback.js';
+
 /* Archivo: grilla de todos los trabajos por año y un visor a pantalla completa.
    El mismo visor abre los proyectos de la página de Motion: sirve cualquier enlace con data-arch
    cuyo trabajo esté en el JSON #archivo-data de la página.
@@ -30,6 +32,7 @@ function initFilters(links, data) {
     const categories = new Set(cards.map((card) => card.category).filter(Boolean));
     [...categories].sort((a, b) => a.localeCompare(b, 'es')).forEach((name) => select.add(new Option(name, name)));
   }
+  let refreshTimer;
   const update = () => {
     const words = normalize(input.value).split(/\s+/);
     let count = 0;
@@ -42,7 +45,8 @@ function initFilters(links, data) {
     empty.hidden = count > 0;
     reset.disabled = !input.value && !select?.value;
     total.textContent = reset.disabled ? initial : `${count} de ${cards.length}`;
-    window.ScrollTrigger?.refresh();
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => window.ScrollTrigger?.refresh(), 120);
   };
   tools.hidden = false;
   total.setAttribute('role', 'status');
@@ -101,7 +105,24 @@ export function initArchive(gsap) {
   let from = null; // el cuadro desde el que se abrió
   let slides = [];
   let index = 0;
-  let observer = null;
+  const playback = viewerPlayback(dialog, stage, reduce);
+  let closing = false;
+  let changeTween = null;
+  let centers = [];
+  let statusTimer;
+  const projectHash = (slug) => '#proyecto/' + encodeURIComponent(slug);
+  const status = el('status');
+  el('share').addEventListener('click', async () => {
+    const url = new URL(projectHash(current), location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Enlace copiado';
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { status.textContent = ''; }, 2200);
+    } catch {
+      window.prompt('Copiá el enlace del proyecto', url);
+    }
+  });
 
   const inset = (rect) => {
     const w = window.innerWidth;
@@ -109,7 +130,11 @@ export function initArchive(gsap) {
     return `inset(${Math.max(0, rect.top)}px ${Math.max(0, w - rect.right)}px ${Math.max(0, h - rect.bottom)}px ${Math.max(0, rect.left)}px round 12px)`;
   };
 
-  const updateCount = () => { count.textContent = `${index + 1} / ${slides.length}`; };
+  const updateCount = () => {
+    count.textContent = `${index + 1} / ${slides.length}`;
+    el('prev').setAttribute('aria-disabled', String(index === 0));
+    el('next').setAttribute('aria-disabled', String(index === slides.length - 1));
+  };
 
   // Cada trabajo se ve siempre desde su primera pieza. El salto es instantáneo: corta cualquier
   // desplazamiento suave que haya quedado en curso.
@@ -127,7 +152,9 @@ export function initArchive(gsap) {
     year.textContent = work.year;
     ig.href = work.href || '#';
     ig.hidden = !work.href; // un trabajo sin publicación no muestra el enlace
-    if (observer) observer.disconnect();
+    el('role').textContent = work.role || '';
+    status.textContent = '';
+    playback.clear();
     stage.innerHTML = '';
     slides = work.items.map((item, i) => {
       const fig = document.createElement('figure');
@@ -155,72 +182,88 @@ export function initArchive(gsap) {
       stage.appendChild(fig);
       return fig;
     });
+    playback.observe();
+    index = 0;
+    if (dialog.open) measure();
     toStart();
-
-    // Cada clip corre solo mientras su pieza se ve en el visor.
-    observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const v = entry.target.querySelector('video');
-        if (entry.isIntersecting && entry.intersectionRatio > 0.6) {
-          if (v && !reduce.matches) {
-            if (!v.src) v.src = v.dataset.src;
-            const p = v.play();
-            if (p && p.catch) p.catch(() => {});
-          }
-        } else if (v) v.pause();
-      });
-    }, { root: stage, threshold: [0, 0.6, 1] });
-    slides.forEach((s) => observer.observe(s));
   };
 
-  // La pieza actual es la más cerca del centro del visor.
-  let raf = 0;
+  // Centramos también los extremos para que cada flecha tenga un destino distinto.
+  const measure = () => {
+    if (!dialog.open || !slides.length) return;
+    const half = stage.clientWidth / 2;
+    stage.style.paddingLeft = Math.max(0, half - slides[0].offsetWidth / 2) + 'px';
+    stage.style.paddingRight = Math.max(0, half - slides.at(-1).offsetWidth / 2) + 'px';
+    centers = slides.map((slide) => slide.offsetLeft + slide.offsetWidth / 2 - half);
+    stage.scrollTo({ left: centers[index], behavior: 'instant' });
+  };
+  new ResizeObserver(measure).observe(stage);
+
+  // Durante el gesto no se fuerzan mediciones de cada pieza ni se anuncian pasos intermedios.
+  let scrollTimer;
   stage.addEventListener('scroll', () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const mid = stage.scrollLeft + stage.clientWidth / 2;
-      let best = 0;
-      slides.forEach((s, i) => { if (Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - mid)) best = i; });
-      if (stage.scrollLeft < 4) best = 0;
-      if (stage.scrollLeft + stage.clientWidth > stage.scrollWidth - 4) best = slides.length - 1;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      if (!dialog.open || changeTween || closing) return;
+      const left = stage.scrollLeft;
+      const best = centers.reduce((a, x, i) => Math.abs(x - left) < Math.abs(centers[a] - left) ? i : a, 0);
       if (best !== index) { index = best; updateCount(); }
-    });
+    }, 100);
   }, { passive: true });
 
   const goTo = (i) => {
-    index = Math.max(0, Math.min(slides.length - 1, i));
-    const s = slides[index];
-    stage.scrollTo({ left: s.offsetLeft - (stage.clientWidth - s.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+    if (closing || changeTween || i < 0 || i >= slides.length || i === index) return;
+    index = i;
+    stage.scrollTo({ left: centers[index], behavior: reduce.matches ? 'instant' : 'smooth' });
     updateCount();
   };
 
-  const open = (slug, tile) => {
+  const open = (slug, tile, direct = false) => {
+    if (dialog.open) return;
+    if (!direct) history.pushState({ viewer: true }, '', projectHash(slug));
     // Desde Servicios se puede ver un ejemplo aunque el Archivo esté filtrado.
-    order = links.filter((link) => tile.dataset.example || !link.closest('[hidden]'))
+    order = links.filter((link) => direct || tile.dataset.example || !link.closest('[hidden]'))
       .map((link) => link.dataset.arch);
     el('next-work').hidden = order.length < 2;
-    from = tile;
+    from = direct ? null : tile;
+    links.forEach((link) => {
+      if (link.classList.contains('is-previewing')) {
+        link.querySelector('video')?.pause();
+        link.classList.remove('is-previewing');
+      }
+    });
     fill(slug);
     dialog.showModal();
     root.classList.add('viewer-open');
-    toStart(); // recién ahora el visor tiene medidas: antes de abrirse, el navegador ignora el scroll
-    if (animate() && tile) {
+    measure();
+    if (animate() && from) {
       const r = mediaOf(tile).getBoundingClientRect();
       gsap.fromTo(dialog, { clipPath: inset(r) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.8, ease: 'expo.inOut', clearProps: 'clipPath' });
-      gsap.fromTo(slides, { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.35 });
+      gsap.fromTo(slides, { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.9, ease: 'expo.out', stagger: { amount: Math.min(0.3, slides.length * 0.06) }, delay: 0.35 });
       gsap.fromTo(dialog.querySelectorAll('.viewer__bar > *, .viewer__foot > *'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05, delay: 0.45 });
     }
     stage.focus({ preventScroll: true });
   };
 
   const close = () => {
+    if (closing || !dialog.open) return;
+    closing = true;
+    changeTween?.kill();
+    changeTween = null;
+    clearTimeout(scrollTimer);
+    playback.clear();
+    const controls = dialog.querySelectorAll('.viewer__bar > *, .viewer__foot > *');
+    gsap?.killTweensOf([dialog, ...slides, ...controls]);
     const finish = () => {
-      if (observer) observer.disconnect();
-      stage.querySelectorAll('video').forEach((v) => v.pause());
-      toStart();
       dialog.close();
+      closing = false;
+      stage.replaceChildren();
+      slides = [];
+      gsap?.set(controls, { clearProps: 'opacity,visibility,transform' });
       root.classList.remove('viewer-open');
       if (from) from.focus({ preventScroll: true });
+      else document.querySelector('.arch__tools input').focus();
+      if (location.hash.startsWith('#proyecto/')) syncLocation();
     };
     if (animate() && from) {
       const r = mediaOf(from).getBoundingClientRect();
@@ -240,26 +283,52 @@ export function initArchive(gsap) {
       open(link.dataset.example, link);
     });
   });
-  el('close').addEventListener('click', close);
+  // Un solo paso en el historial por visita al visor, incluso al cambiar de trabajo.
+  function syncLocation() {
+    if (closing) return;
+    const tile = links.find((link) => projectHash(link.dataset.arch) === location.hash);
+    if (!tile) { close(); return; }
+    if (!dialog.open) open(tile.dataset.arch, tile, true);
+    else if (current !== tile.dataset.arch) fill(tile.dataset.arch);
+  }
+  const requestClose = () => {
+    if (closing) return;
+    if (history.state?.viewer) history.back();
+    else {
+      history.replaceState(null, '', '#archivo');
+      close();
+    }
+  };
+  window.addEventListener('hashchange', syncLocation);
+  syncLocation();
+  el('close').addEventListener('click', requestClose);
   el('prev').addEventListener('click', () => goTo(index - 1));
   el('next').addEventListener('click', () => goTo(index + 1));
   el('next-work').addEventListener('click', () => {
+    if (closing || changeTween || order.length < 2) return;
     const next = order[(order.indexOf(current) + 1) % order.length];
-    if (animate()) {
-      gsap.to(slides, { autoAlpha: 0, x: -60, duration: 0.35, ease: 'power2.in', stagger: 0.03, onComplete: () => {
-        fill(next);
-        gsap.fromTo(slides, { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06 });
-      } });
-    } else fill(next);
+    const advance = () => {
+      changeTween = null;
+      if (closing || !dialog.open || location.hash !== projectHash(current)) return;
+      history.replaceState(history.state, '', projectHash(next));
+      fill(next);
+      if (animate()) gsap.fromTo(slides, { autoAlpha: 0, x: 60 },
+        { autoAlpha: 1, x: 0, duration: 0.8, ease: 'expo.out', stagger: { amount: 0.3 } });
+    };
+    if (!animate()) { advance(); return; }
+    gsap.killTweensOf(slides);
+    changeTween = gsap.to(slides, { autoAlpha: 0, x: -60, duration: 0.35, ease: 'power2.in',
+      stagger: { amount: 0.15 }, onComplete: advance });
   });
-  dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Escape
+  dialog.addEventListener('cancel', (e) => { e.preventDefault(); requestClose(); });
   dialog.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const targets = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1 };
+    if (Object.hasOwn(targets, e.key)) { e.preventDefault(); goTo(targets[e.key]); }
   });
   // La rueda vertical también recorre la fila.
   stage.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { stage.scrollLeft += e.deltaY; e.preventDefault(); }
+    if (!e.ctrlKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { stage.scrollLeft += e.deltaY; e.preventDefault(); }
   }, { passive: false });
 }
 
@@ -281,14 +350,19 @@ export function initArchiveMotion({ gsap, ScrollTrigger, SplitText }) {
   });
   const tiles = [...section.querySelectorAll('.arch__media')];
   gsap.set(tiles, { clipPath: 'inset(100% 0% 0% 0%)' });
-  const batch = ScrollTrigger.batch(tiles, {
-    start: 'top 92%',
-    once: true,
-    onEnter: (els) => gsap.to(els, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out', stagger: 0.08 }),
+  // Un observador para la grilla completa, incluso cuando se filtra por rubro.
+  const reveal = new IntersectionObserver((entries) => {
+    const entering = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target);
+    if (!entering.length) return;
+    entering.forEach((tile) => reveal.unobserve(tile));
+    gsap.to(entering, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out',
+      stagger: 0.08, clearProps: 'clipPath' });
   });
+  tiles.forEach((tile) => reveal.observe(tile));
   return () => {
     triggers.forEach((t) => t.kill());
-    batch.forEach((t) => t.kill());
+    reveal.disconnect();
+    gsap.killTweensOf(tiles);
     splits.forEach((sp) => sp.revert());
     gsap.set(tiles, { clearProps: 'clipPath' });
   };
