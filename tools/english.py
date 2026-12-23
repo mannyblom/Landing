@@ -6,6 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://mannyblom.vercel.app'
 TEXT = {
+    'Idioma': 'Language', 'Ver proyecto': 'View project',
+    'Productos': 'Products', 'Interfaces': 'Interfaces',
+    'Gráfica animada para marcas, como las piezas de Mobbex.': 'Motion graphics for brands, including Mobbex.',
+    'Animación de producto para mostrar detalles y usos, como en Healthy Baby.': 'Product animation highlighting details and features for Healthy Baby.',
+    'Animación de interfaces para plataformas digitales, como las de WillDom.': 'Animated UI walkthroughs for digital platforms, including WillDom.',
     'mannyblom · Filmmaker y motion designer en Córdoba': 'Manny Blom · Filmmaker &amp; motion designer in Córdoba, Argentina',
     'mannyblom · Motion designer en Córdoba': 'Manny Blom · Motion designer and video editor in Argentina',
     'Portfolio de Manny Blom, filmmaker y motion designer de Córdoba, Argentina: fashion films, piezas de marca y motion graphics.': 'Manny Blom is a filmmaker and motion designer based in Córdoba, Argentina. Explore fashion films, brand campaigns and motion graphics.',
@@ -84,8 +89,10 @@ def build(motion):
     html = html.replace(f'content="{SITE}{es}"', f'content="{SITE}{en}"')
     html = html.replace(f'rel="canonical" href="{SITE}{es}"', f'rel="canonical" href="{SITE}{en}"')
     html = html.replace('href="/"', 'href="/en"').replace('href="/motion"', 'href="/en/motion"')
-    html = html.replace(f'href="{en}?lang=en" hreflang="en" lang="en" aria-label="View in English">EN',
-                        f'href="{es}?lang=es" hreflang="es" lang="es" aria-label="Ver en español">ES')
+    html = html.replace('<span lang="es" aria-current="true" aria-label="Español">ES</span>',
+                        f'<a data-language href="{es}?lang=es" hreflang="es" lang="es" aria-label="Ver en español">ES</a>')
+    html = html.replace(f'<a data-language href="{en}?lang=en" hreflang="en" lang="en" aria-label="View in English">EN</a>',
+                        '<span lang="en" aria-current="true" aria-label="English">EN</span>')
     html = html.replace('"assets/', '"/assets/')
     html = html.replace(', assets/', ', /assets/')
     html = html.replace('Consulta%20desde%20el%20portfolio', 'Project%20inquiry')

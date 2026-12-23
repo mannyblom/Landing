@@ -81,8 +81,13 @@
     </nav>
     <nav class="nav__links" aria-label="Secciones">
       <a href="#archivo" data-spy="archivo">Archivo</a>
+      <a href="#sobre-mi" data-spy="sobre-mi">Sobre mí</a>
+      <a href="#servicios" data-spy="servicios">Servicios</a>
     </nav>
-    <a class="language" data-language href="/en/motion?lang=en" hreflang="en" lang="en" aria-label="View in English">EN</a>
+    <nav class="language" aria-label="Idioma">
+      <span lang="es" aria-current="true" aria-label="Español">ES</span>
+      <a data-language href="/en/motion?lang=en" hreflang="en" lang="en" aria-label="View in English">EN</a>
+    </nav>
     <a class="btn btn--primary nav__cta" href="#contacto">Escribime<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
       <span class="nav__toggle-label">Menú</span>
@@ -95,6 +100,8 @@
   <div class="wrap sheet__in">
     <nav class="sheet__links" aria-label="Menú">
       <a href="#archivo">Archivo</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
     </nav>
     <a class="btn btn--primary sheet__cta" href="#contacto">Escribime<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
   </div>
@@ -1612,7 +1619,44 @@
     </div>
   </section>
 
+  <!-- 4. SOBRE MÍ: una frase que se enciende palabra por palabra con el scroll. -->
+  <section class="about" id="sobre-mi" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="about-h">Sobre mí</h2>
+      <p class="label" aria-hidden="true">Sobre mí</p>
+      <p class="statement" data-highlight>Hola, soy Manny: animador y filmmaker <em>cordobés</em>.</p>
+    </div>
+  </section>
 
+  <!-- 5. SERVICIOS: cada fila lleva a la pieza que lo muestra. -->
+  <section class="services" id="servicios" aria-labelledby="services-h">
+    <div class="wrap">
+      <h2 id="services-h">Servicios</h2>
+      <ul class="rows">
+        <li>
+          <a class="row" href="assets/archivo/mobbex-2026/01.mp4" data-example="mobbex-2026">
+            <span class="row__name">Motion graphics</span>
+            <span class="row__text">Gráfica animada para marcas, como las piezas de Mobbex.</span>
+            <span class="row__go"><span class="pill pill--row" aria-hidden="true"><img src="assets/archivo/mobbex-2026/01.webp" alt="" loading="lazy" decoding="async"></span>Ver proyecto<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="assets/archivo/healthy-baby-2022/01.mp4" data-example="healthy-baby-2022">
+            <span class="row__name">Productos</span>
+            <span class="row__text">Animación de producto para mostrar detalles y usos, como en Healthy Baby.</span>
+            <span class="row__go"><span class="pill pill--row" aria-hidden="true"><img src="assets/archivo/healthy-baby-2022/01.webp" alt="" loading="lazy" decoding="async"></span>Ver proyecto<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="assets/archivo/willdom-2025/01.mp4" data-example="willdom-2025">
+            <span class="row__name">Interfaces</span>
+            <span class="row__text">Animación de interfaces para plataformas digitales, como las de WillDom.</span>
+            <span class="row__go"><span class="pill pill--row" aria-hidden="true"><img src="assets/archivo/willdom-2025/01.webp" alt="" loading="lazy" decoding="async"></span>Ver proyecto<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
 </main>
 

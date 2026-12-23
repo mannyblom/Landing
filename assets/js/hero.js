@@ -48,6 +48,14 @@ export function initHero({ gsap, SplitText, ScrollTrigger, fine }) {
     title.style.setProperty('--t', t.toFixed(4));
   };
   fit();
+  // En pantallas táctiles ScrollTrigger puede omitir el refresh al rotar.
+  // Volver a medir una vez que el navegador resuelva las unidades cqw y svh.
+  let fitFrame;
+  const resize = new ResizeObserver(() => {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(fit);
+  });
+  resize.observe(title);
   ScrollTrigger.addEventListener('refreshInit', fit);
 
   const readRest = () => {
@@ -204,6 +212,8 @@ export function initHero({ gsap, SplitText, ScrollTrigger, fine }) {
 
   return () => {
     if (stopPointer) stopPointer();
+    resize.disconnect();
+    cancelAnimationFrame(fitFrame);
     ScrollTrigger.removeEventListener('refreshInit', fit);
     title.style.removeProperty('--t');
     pills.forEach((p) => p.removeEventListener('pointerenter', onPillEnter));
