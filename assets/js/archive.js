@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { viewerPlayback } from './viewer-playback.js';
 
 /* Archivo: grilla de todos los trabajos por año y un visor a pantalla completa.
@@ -8,7 +9,7 @@ import { viewerPlayback } from './viewer-playback.js';
      clips) en una fila que se recorre con flechas, teclado, rueda o el dedo.
    Sin JavaScript, cada cuadro lleva a su publicación (Instagram o Behance). */
 
-const BASE = 'assets/archivo/';
+const BASE = '/assets/archivo/';
 
 const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
 
@@ -30,7 +31,7 @@ function initFilters(links, data) {
   });
   if (select) {
     const categories = new Set(cards.map((card) => card.category).filter(Boolean));
-    [...categories].sort((a, b) => a.localeCompare(b, 'es')).forEach((name) => select.add(new Option(name, name)));
+    [...categories].sort((a, b) => a.localeCompare(b, document.documentElement.lang)).forEach((name) => select.add(new Option(name, name)));
   }
   let refreshTimer;
   const update = () => {
@@ -44,7 +45,7 @@ function initFilters(links, data) {
     years.forEach((year) => { year.hidden = !year.querySelector('.arch__item:not([hidden])'); });
     empty.hidden = count > 0;
     reset.disabled = !input.value && !select?.value;
-    total.textContent = reset.disabled ? initial : `${count} de ${cards.length}`;
+    total.textContent = reset.disabled ? initial : `${count} ${t('de', 'of')} ${cards.length}`;
     clearTimeout(refreshTimer);
     refreshTimer = setTimeout(() => window.ScrollTrigger?.refresh(), 120);
   };
@@ -116,11 +117,11 @@ export function initArchive(gsap) {
     const url = new URL(projectHash(current), location.href).href;
     try {
       await navigator.clipboard.writeText(url);
-      status.textContent = 'Enlace copiado';
+      status.textContent = t('Enlace copiado', 'Link copied');
       clearTimeout(statusTimer);
       statusTimer = setTimeout(() => { status.textContent = ''; }, 2200);
     } catch {
-      window.prompt('Copiá el enlace del proyecto', url);
+      window.prompt(t('Copiá el enlace del proyecto', 'Copy the project link'), url);
     }
   });
 
@@ -164,7 +165,7 @@ export function initArchive(gsap) {
       img.src = BASE + slug + '/' + item.src;
       img.width = item.w;
       img.height = item.h;
-      img.alt = `${work.title}, pieza ${i + 1} de ${work.items.length}`;
+      img.alt = `${work.title}, ${t('pieza', 'item')} ${i + 1} ${t('de', 'of')} ${work.items.length}`;
       img.decoding = 'async';
       if (i > 2) img.loading = 'lazy';
       fig.appendChild(img);

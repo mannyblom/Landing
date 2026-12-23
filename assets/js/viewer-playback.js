@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 /* Un control por visor. Se conserva la pausa elegida al avanzar entre piezas. */
 export function viewerPlayback(dialog, stage, reduce) {
   const button = dialog.querySelector('[data-v-play]');
@@ -5,7 +6,7 @@ export function viewerPlayback(dialog, stage, reduce) {
   let paused = reduce.matches;
 
   function sync() {
-    const label = paused ? 'Reproducir videos' : 'Pausar videos';
+    const label = paused ? t('Reproducir videos', 'Play videos') : t('Pausar videos', 'Pause videos');
     button.title = label;
     button.setAttribute('aria-label', label);
     button.textContent = paused ? '▶' : 'Ⅱ';

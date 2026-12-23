@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 /* Films: un carrete horizontal de piezas verticales.
    - Escritorio: la sección queda fija y el scroll (o arrastrar) mueve el carrete de lado.
    - Tablet, teléfono, sin JS o con movimiento reducido: es una fila que se desliza con el dedo.
@@ -44,7 +45,7 @@ export function initFilms({ gsap, ScrollTrigger, Observer, pinned, fine }) {
     const onPause = () => {
       userPaused = !userPaused;
       pauseBtn.setAttribute('aria-pressed', String(userPaused));
-      pauseBtn.textContent = userPaused ? 'Reproducir videos' : 'Pausar videos';
+      pauseBtn.textContent = userPaused ? t('Reproducir videos', 'Play videos') : t('Pausar videos', 'Pause videos');
       videos.forEach(sync);
     };
     if (pauseBtn) { pauseBtn.hidden = false; pauseBtn.addEventListener('click', onPause); }
@@ -56,7 +57,7 @@ export function initFilms({ gsap, ScrollTrigger, Observer, pinned, fine }) {
         pauseBtn.removeEventListener('click', onPause);
         pauseBtn.hidden = true;
         pauseBtn.setAttribute('aria-pressed', 'false');
-        pauseBtn.textContent = 'Pausar videos';
+        pauseBtn.textContent = t('Pausar videos', 'Pause videos');
       }
     });
   }

@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 /* Contacto: el botón "Copiar mail". Sin JavaScript queda oculto; el mail se ve igual y su enlace
    abre un mail nuevo. Con JavaScript copia la dirección y avisa "Copiado" (también a lectores de pantalla). */
 
@@ -31,8 +32,8 @@ export function initContact() {
     button.addEventListener('click', async () => {
       const ok = await copyText(button.dataset.copy);
       button.classList.toggle('is-done', ok);
-      label.textContent = ok ? 'Copiado' : 'No se pudo copiar';
-      if (status) status.textContent = ok ? `Mail copiado: ${button.dataset.copy}` : 'No se pudo copiar el mail';
+      label.textContent = ok ? t('Copiado', 'Copied') : t('No se pudo copiar', 'Could not copy');
+      if (status) status.textContent = ok ? `${t('Mail copiado', 'Email copied')}: ${button.dataset.copy}` : t('No se pudo copiar el mail', 'Could not copy email');
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         button.classList.remove('is-done');

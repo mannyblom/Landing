@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 /* Menú de tablet y teléfono: una hoja a pantalla completa bajo el encabezado.
    Funciona sin GSAP; con GSAP, baja como una cortina y los enlaces entran en orden. */
 
@@ -20,6 +21,10 @@ function initSpy() {
 
 export function initNav(gsap) {
   initSpy();
+  const language = document.querySelector('[data-language]');
+  language?.addEventListener('click', () => {
+    language.hash = location.hash;
+  });
   const toggle = document.querySelector('[data-menu-toggle]');
   const sheet = document.querySelector('[data-menu]');
   if (!toggle || !sheet) return;
@@ -35,7 +40,7 @@ export function initNav(gsap) {
     if (next === open) return;
     open = next;
     toggle.setAttribute('aria-expanded', String(open));
-    label.textContent = open ? 'Cerrar' : 'Menú';
+    label.textContent = open ? t('Cerrar', 'Close') : t('Menú', 'Menu');
     behind.forEach((el) => { el.inert = open; });
     document.documentElement.classList.toggle('menu-open', open);
     if (tl) tl.kill();

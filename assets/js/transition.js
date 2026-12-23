@@ -42,7 +42,7 @@ export function initTransition(gsap) {
     leaving = true;
     gsap.killTweensOf([layer, word]);
     const bg = link.dataset.wipe;
-    const label = link.dataset.wipeLabel || (link.getAttribute('href') === '/' ? 'Film' : 'Motion');
+    const label = link.dataset.wipeLabel || (link.pathname === '/' || link.pathname === '/en' ? 'Film' : 'Motion');
     layer.style.background = bg;
     layer.style.color = INK[bg] || '';
     word.textContent = label;

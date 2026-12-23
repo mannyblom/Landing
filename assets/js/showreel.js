@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 /* El póster se muestra hasta que el reel entra en pantalla. Sin JS quedan los controles nativos. */
 export function initShowreelPlayback() {
   const section = document.querySelector('[data-showreel]');
@@ -12,7 +13,7 @@ export function initShowreelPlayback() {
   video.controls = false;
   toggle.hidden = false;
   const label = () => {
-    toggle.textContent = video.paused ? 'Reproducir' : 'Pausar';
+    toggle.textContent = video.paused ? t('Reproducir', 'Play') : t('Pausar', 'Pause');
   };
   const sync = () => {
     if (!inView || userPaused || document.hidden || document.querySelector('[data-viewer][open]')) video.pause();

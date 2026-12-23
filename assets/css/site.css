@@ -442,6 +442,10 @@ html.js:not(.is-entered) .hero__line { overflow: hidden; }
   translate: 0 0.035em;
 }
 .hero__title .pill[data-pill="1"] { width: var(--p2); }
+/* En inglés, las imágenes completan el espacio que dejan “&” e “in”. */
+html:lang(en) .hero__title { grid-template-columns: minmax(0, 1fr); }
+html:lang(en) .hero__line-in { width: 100%; }
+html:lang(en) .hero__title .pill { flex: 1; }
 
 .hero__foot {
   display: grid;
@@ -1455,6 +1459,29 @@ html.viewer-open body { overflow: hidden; }
   transition: color 150ms var(--ease), background-color 150ms var(--ease);
 }
 .switch__opt[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.language {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 36px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--muted);
+}
+@media (min-width: 1024px) and (max-width: 1150px) {
+  .nav__bar { gap: 16px; }
+}
+@media (max-width: 399px) {
+  .nav__bar { gap: 5px; }
+  .switch .switch__opt { padding-inline: 9px; }
+  .nav__toggle { gap: 6px; padding-inline: 9px; }
+}
+@media (max-width: 349px) {
+  .nav__toggle-icon { display: none; }
+}
 @media (hover: hover) and (pointer: fine) {
   .switch__opt:not([aria-current]):hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
 }

@@ -14,6 +14,19 @@ python3 -m http.server 4173
 
 Y abrí <http://localhost:4173>. Al guardar un cambio, recargá la página.
 
+## Idiomas
+
+Film y Motion usan `/` y `/motion` en español, y `/en` y `/en/motion` en inglés.
+El selector guarda la preferencia en el navegador. Sin preferencia, el sitio usa español
+para navegadores en español e inglés para los demás. Los enlaces directos a proyectos
+conservan el idioma de la URL.
+
+Editá el contenido en `index.html` y `motion.html`. Actualizá las traducciones de textos,
+rubros y tipos de proyecto en `tools/english.py` y ejecutá `python3 tools/english.py`
+desde la raíz antes de publicar. Revisá los cambios en `en/index.html` y `en/motion.html`
+e incluí ambos archivos generados en el commit. Los nombres de clientes y campañas se
+conservan. Las imágenes y videos se comparten entre idiomas.
+
 ## Qué hay en cada lugar
 
 ```

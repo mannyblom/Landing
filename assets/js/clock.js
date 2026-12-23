@@ -5,7 +5,7 @@ export function initClock() {
   if (!el) return;
   let format;
   try {
-    format = new Intl.DateTimeFormat('es-AR', {
+    format = new Intl.DateTimeFormat(document.documentElement.lang, {
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,

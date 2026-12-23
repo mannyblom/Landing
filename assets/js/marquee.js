@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 /* El nombre en el pie: corre solo, se puede arrastrar y lanzar, sigue al scroll,
    y cuanto más rápido va, más se estira (estirar y encoger, como en animación).
    Todo con transform: no recalcula el layout ni mueve nada alrededor.
@@ -105,7 +106,7 @@ export function initMarquee({ gsap, Observer, ScrollTrigger }) {
   const onPause = () => {
     paused = !paused;
     pauseBtn.setAttribute('aria-pressed', String(paused));
-    pauseBtn.textContent = paused ? 'Reanudar el nombre' : 'Pausar el nombre';
+    pauseBtn.textContent = paused ? t('Reanudar el nombre', 'Resume scrolling text') : t('Pausar el nombre', 'Pause scrolling text');
   };
   if (pauseBtn) {
     pauseBtn.hidden = false;
@@ -127,7 +128,7 @@ export function initMarquee({ gsap, Observer, ScrollTrigger }) {
       pauseBtn.removeEventListener('click', onPause);
       pauseBtn.hidden = true;
       pauseBtn.setAttribute('aria-pressed', 'false');
-      pauseBtn.textContent = 'Pausar el nombre';
+      pauseBtn.textContent = t('Pausar el nombre', 'Pause scrolling text');
     }
   };
 }
