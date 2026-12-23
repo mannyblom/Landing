@@ -64,7 +64,10 @@ teléfono, actualizalos también en el bloque `application/ld+json` del `<head>`
 Entre el inicio y el Archivo hay un video horizontal de borde a borde. Para cambiarlo, reemplazá
 `assets/video/showreel.mp4` y `assets/video/showreel-poster.jpg` (la imagen que se ve mientras carga),
 o cambiá `src` y `poster` en la sección `showreel` de `index.html`. Conviene H.264, sin audio y de menos
-de 8 MB. Corre solo mientras se ve y tiene botón Pausar.
+de 8 MB. Conservá `preload="none"` y los controles nativos para la navegación sin JavaScript.
+Con JavaScript el video se reproduce al entrar en pantalla y se pausa al salir. Con movimiento
+reducido espera a que el visitante elija Reproducir. Al reemplazar el material, usá nombres
+nuevos para el video y el póster para evitar que se muestre una versión anterior en caché.
 
 La página de Motion tiene su propia sección igual, entre el inicio y el Archivo, pensada para un
 reel de motion. Hoy usa el mismo video de prueba: para cambiarlo, subí el reel (por ejemplo
@@ -80,6 +83,12 @@ La sección Archivo (en `index.html`) muestra todos los trabajos por año. Cada 
   enlace y la lista de piezas (`src` de la foto, `w`/`h` en px y, si es un clip, `video`).
 
 Los archivos van en `assets/archivo/nombre-del-trabajo/` (fotos `.webp`, clips `.mp4` cortos y sin audio).
+
+La búsqueda de Film y Motion usa el título, el tipo, el año y el identificador de cada proyecto.
+En Film, agregá también `data-category="Moda"` u otro rubro junto a `data-arch` en el enlace.
+El selector se arma a partir de esos valores. Mantené la misma escritura para evitar duplicados.
+En Servicios, `data-example` indica el identificador que abre el visor y `href` la publicación
+externa que se abre sin JavaScript.
 
 ### Sumar un film
 

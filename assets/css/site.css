@@ -1169,6 +1169,35 @@ html.js:not(.is-ready) [data-rise] { opacity: 0; }
   border-bottom: 1px solid var(--line);
 }
 .arch__total { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.arch__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 24px;
+}
+.arch__tools input, .arch__tools select, .arch__tools button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: var(--r-md);
+}
+.arch__tools input { flex: 0 1 340px; }
+.arch__tools input::placeholder { color: var(--muted); }
+.arch__tools button { border: none; text-decoration: underline; cursor: pointer; }
+.arch__tools button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.arch__empty { padding: 40px 0; }
+.arch__tools[hidden], .arch__year[hidden], .viewer__next-work[hidden] { display: none; }
+@media (max-width: 639px) {
+  .arch__tools { gap: 8px; }
+  .arch__tools input { flex: 1 1 100%; }
+  .arch__tools select { flex: 1 1 140px; }
+  .arch__tools button { padding-inline: 6px; }
+}
 .arch__year {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

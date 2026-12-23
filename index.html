@@ -108,9 +108,9 @@
   <section class="hero" id="inicio" aria-labelledby="hero-h" data-hero>
     <div class="wrap hero__wrap">
       <h1 class="hero__title" id="hero-h" aria-label="Filmmaker y motion designer en Córdoba">
-        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="k">Filmmaker y</span><span class="pill" data-pill="0"><img src="assets/films/pill-dolores.webp" width="640" height="276" alt=""><img src="assets/films/pill-level-six.webp" width="640" height="276" alt=""></span></span></span>
+        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="k">Filmmaker y</span><span class="pill" data-pill="0"><img fetchpriority="high" src="assets/films/pill-dolores.webp" width="640" height="276" alt=""><img src="assets/films/pill-level-six.webp" width="640" height="276" alt=""></span></span></span>
         <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="k">motion designer</span></span></span>
-        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="pill" data-pill="1"><img src="assets/films/pill-hielo.webp" width="640" height="276" alt=""><img src="assets/films/pill-abstracta.webp" width="640" height="276" alt=""></span><span class="k">en Córdoba</span></span></span>
+        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="pill" data-pill="1"><img fetchpriority="high" src="assets/films/pill-hielo.webp" width="640" height="276" alt=""><img src="assets/films/pill-abstracta.webp" width="640" height="276" alt=""></span><span class="k">en Córdoba</span></span></span>
       </h1>
 
       <div class="hero__foot">
@@ -133,8 +133,8 @@
        "poster" (la imagen que se ve mientras carga). Mejor sin audio, H.264, idealmente menos de 8 MB. -->
   <section class="showreel" aria-label="Video" data-showreel>
     <div class="showreel__frame">
-      <video class="showreel__video" src="assets/video/showreel.mp4" poster="assets/video/showreel-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Bañado La Estrella, Formosa"></video>
-      <button class="showreel__toggle" type="button" data-showreel-toggle aria-pressed="false" hidden>Pausar</button>
+      <video class="showreel__video" src="assets/video/showreel.mp4" poster="assets/video/showreel-poster.jpg" controls muted loop playsinline preload="none" aria-label="Bañado La Estrella, Formosa"></video>
+      <button class="showreel__toggle" type="button" data-showreel-toggle hidden>Pausar</button>
     </div>
   </section>
 
@@ -147,11 +147,17 @@
         <h2 id="arch-h">Archivo</h2>
         <p class="arch__total">64 trabajos · 2023–2026</p>
       </div>
+      <div class="arch__tools" role="search" aria-label="Archivo" hidden>
+        <input type="search" aria-label="Buscar por nombre, tipo o año" placeholder="Buscar por nombre, tipo o año">
+        <select aria-label="Filtrar por rubro"><option value="">Todos los rubros</option></select>
+        <button type="button" disabled>Limpiar</button>
+      </div>
+      <p class="arch__empty" hidden>No hay coincidencias. Probá con otro nombre o año.</p>
       <div class="arch__year">
         <h3 class="arch__y">2026</h3>
         <ul class="arch__grid">
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/DXIK0MlCf7O/" target="_blank" rel="noopener" data-arch="erre-aw26">
+            <a class="arch__link" href="https://www.instagram.com/p/DXIK0MlCf7O/" target="_blank" rel="noopener" data-category="Moda" data-arch="erre-aw26">
               <span class="arch__media"><img src="assets/films/erre-aw26-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/erre-aw26.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Erre Jeans</span>
               <span class="arch__kind">Fashion film · AW26 · 12 piezas</span>
@@ -159,7 +165,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/DWzYbK3jRAm/" target="_blank" rel="noopener" data-arch="maycla-aw26">
+            <a class="arch__link" href="https://www.instagram.com/p/DWzYbK3jRAm/" target="_blank" rel="noopener" data-category="Moda" data-arch="maycla-aw26">
               <span class="arch__media"><img src="assets/films/maycla-aw26-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/maycla-aw26.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Maycla</span>
               <span class="arch__kind">Fashion film · AW26 · 13 piezas</span>
@@ -167,7 +173,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/af-jeans-aw26/01.mp4" target="_blank" rel="noopener" data-arch="af-jeans-aw26">
+            <a class="arch__link" href="assets/archivo/af-jeans-aw26/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="af-jeans-aw26">
               <span class="arch__media"><img src="assets/archivo/af-jeans-aw26/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/af-jeans-aw26/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">AF Jeans</span>
               <span class="arch__kind">Fashion film · AW26 · 9 piezas</span>
@@ -175,7 +181,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/clan-2026/01.mp4" target="_blank" rel="noopener" data-arch="clan-2026">
+            <a class="arch__link" href="assets/archivo/clan-2026/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-2026">
               <span class="arch__media"><img src="assets/archivo/clan-2026/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/clan-2026/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Fashion films · Point One y Habit the Skin · 9 piezas</span>
@@ -183,7 +189,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/patio-olmos-aw26/01.mp4" target="_blank" rel="noopener" data-arch="patio-olmos-aw26">
+            <a class="arch__link" href="assets/archivo/patio-olmos-aw26/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="patio-olmos-aw26">
               <span class="arch__media"><img src="assets/archivo/patio-olmos-aw26/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/patio-olmos-aw26/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Patio Olmos</span>
               <span class="arch__kind">Film de campaña · AW26 · 6 piezas</span>
@@ -191,7 +197,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/claudia-arias-verano/01.mp4" target="_blank" rel="noopener" data-arch="claudia-arias-verano">
+            <a class="arch__link" href="assets/archivo/claudia-arias-verano/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="claudia-arias-verano">
               <span class="arch__media"><img src="assets/archivo/claudia-arias-verano/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/claudia-arias-verano/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Claudia Arias</span>
               <span class="arch__kind">Fashion film · Verano · 8 piezas</span>
@@ -199,7 +205,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/mythos-ss27/01.mp4" target="_blank" rel="noopener" data-arch="mythos-ss27">
+            <a class="arch__link" href="assets/archivo/mythos-ss27/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="mythos-ss27">
               <span class="arch__media"><img src="assets/archivo/mythos-ss27/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/mythos-ss27/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Mythos</span>
               <span class="arch__kind">Film de producto · SS27 · 6 piezas</span>
@@ -207,7 +213,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/patopampa-dia-del-padre/01.mp4" target="_blank" rel="noopener" data-arch="patopampa-dia-del-padre">
+            <a class="arch__link" href="assets/archivo/patopampa-dia-del-padre/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="patopampa-dia-del-padre">
               <span class="arch__media"><img src="assets/archivo/patopampa-dia-del-padre/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/patopampa-dia-del-padre/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Patopampa</span>
               <span class="arch__kind">Fashion film · Día del Padre · 8 piezas</span>
@@ -215,7 +221,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/patopampa-fiestas-felpa/01.mp4" target="_blank" rel="noopener" data-arch="patopampa-fiestas-felpa">
+            <a class="arch__link" href="assets/archivo/patopampa-fiestas-felpa/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="patopampa-fiestas-felpa">
               <span class="arch__media"><img src="assets/archivo/patopampa-fiestas-felpa/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/patopampa-fiestas-felpa/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Patopampa</span>
               <span class="arch__kind">Fashion film · Fiestas y Felpa · 8 piezas</span>
@@ -223,7 +229,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/patio-olmos-pv26/01.mp4" target="_blank" rel="noopener" data-arch="patio-olmos-pv26">
+            <a class="arch__link" href="assets/archivo/patio-olmos-pv26/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="patio-olmos-pv26">
               <span class="arch__media"><img src="assets/archivo/patio-olmos-pv26/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/patio-olmos-pv26/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Patio Olmos</span>
               <span class="arch__kind">Film de campaña · PV26 · 7 piezas</span>
@@ -231,7 +237,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/hilando-al-sur/01.mp4" target="_blank" rel="noopener" data-arch="hilando-al-sur">
+            <a class="arch__link" href="assets/archivo/hilando-al-sur/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="hilando-al-sur">
               <span class="arch__media"><img src="assets/archivo/hilando-al-sur/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/hilando-al-sur/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Hilando al Sur</span>
               <span class="arch__kind">Fashion film · 6 piezas</span>
@@ -239,7 +245,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/piccola-don-luis/01.mp4" target="_blank" rel="noopener" data-arch="piccola-don-luis">
+            <a class="arch__link" href="assets/archivo/piccola-don-luis/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="piccola-don-luis">
               <span class="arch__media"><img src="assets/archivo/piccola-don-luis/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/piccola-don-luis/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Piccola Don Luis</span>
               <span class="arch__kind">Film de campaña · 8 piezas</span>
@@ -247,7 +253,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/daswork/01.mp4" target="_blank" rel="noopener" data-arch="daswork">
+            <a class="arch__link" href="assets/archivo/daswork/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="daswork">
               <span class="arch__media"><img src="assets/archivo/daswork/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/daswork/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Daswork</span>
               <span class="arch__kind">Film de producto · 10 piezas</span>
@@ -255,7 +261,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/fanfarron/01.mp4" target="_blank" rel="noopener" data-arch="fanfarron">
+            <a class="arch__link" href="assets/archivo/fanfarron/01.mp4" target="_blank" rel="noopener" data-category="Gastronomía" data-arch="fanfarron">
               <span class="arch__media"><img src="assets/archivo/fanfarron/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/fanfarron/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Fanfarrón</span>
               <span class="arch__kind">Film gastronómico · 6 piezas</span>
@@ -263,7 +269,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/brunch-and-love/01.mp4" target="_blank" rel="noopener" data-arch="brunch-and-love">
+            <a class="arch__link" href="assets/archivo/brunch-and-love/01.mp4" target="_blank" rel="noopener" data-category="Eventos" data-arch="brunch-and-love">
               <span class="arch__media"><img src="assets/archivo/brunch-and-love/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/brunch-and-love/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Brunch &amp; Love</span>
               <span class="arch__kind">Film de evento · 7 piezas</span>
@@ -271,7 +277,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/la-rosella/01.mp4" target="_blank" rel="noopener" data-arch="la-rosella">
+            <a class="arch__link" href="assets/archivo/la-rosella/01.mp4" target="_blank" rel="noopener" data-category="Eventos" data-arch="la-rosella">
               <span class="arch__media"><img src="assets/archivo/la-rosella/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/la-rosella/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">La Rosella</span>
               <span class="arch__kind">Film de evento · 6 piezas</span>
@@ -279,7 +285,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/jb-sur-saint-jordi/01.mp4" target="_blank" rel="noopener" data-arch="jb-sur-saint-jordi">
+            <a class="arch__link" href="assets/archivo/jb-sur-saint-jordi/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="jb-sur-saint-jordi">
               <span class="arch__media"><img src="assets/archivo/jb-sur-saint-jordi/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/jb-sur-saint-jordi/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">JB Sur</span>
               <span class="arch__kind">Film de arquitectura · Saint Jordi · 4 piezas</span>
@@ -287,7 +293,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/jb-sur-canitas/01.mp4" target="_blank" rel="noopener" data-arch="jb-sur-canitas">
+            <a class="arch__link" href="assets/archivo/jb-sur-canitas/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="jb-sur-canitas">
               <span class="arch__media"><img src="assets/archivo/jb-sur-canitas/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/jb-sur-canitas/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">JB Sur</span>
               <span class="arch__kind">Film de arquitectura · Cañitas y Nueva Córdoba · 3 piezas</span>
@@ -295,7 +301,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/jb-sur-hyrin/01.mp4" target="_blank" rel="noopener" data-arch="jb-sur-hyrin">
+            <a class="arch__link" href="assets/archivo/jb-sur-hyrin/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="jb-sur-hyrin">
               <span class="arch__media"><img src="assets/archivo/jb-sur-hyrin/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/jb-sur-hyrin/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">JB Sur</span>
               <span class="arch__kind">Film de arquitectura · Hyrin · 6 piezas</span>
@@ -303,7 +309,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/jb-sur-estudio-mondejar/01.mp4" target="_blank" rel="noopener" data-arch="jb-sur-estudio-mondejar">
+            <a class="arch__link" href="assets/archivo/jb-sur-estudio-mondejar/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="jb-sur-estudio-mondejar">
               <span class="arch__media"><img src="assets/archivo/jb-sur-estudio-mondejar/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/jb-sur-estudio-mondejar/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">JB Sur</span>
               <span class="arch__kind">Film · Estudio Mondejar · 6 piezas</span>
@@ -316,7 +322,7 @@
         <h3 class="arch__y">2025</h3>
         <ul class="arch__grid">
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/reel/DRLLaEejSiX/" target="_blank" rel="noopener" data-arch="banado-la-estrella">
+            <a class="arch__link" href="https://www.instagram.com/reel/DRLLaEejSiX/" target="_blank" rel="noopener" data-category="Turismo y paisajes" data-arch="banado-la-estrella">
               <span class="arch__media"><img src="assets/films/banado-la-estrella-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/banado-la-estrella.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Bañado La Estrella</span>
               <span class="arch__kind">Registro personal · Formosa · 1 pieza</span>
@@ -324,7 +330,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/DRAwSy0DRnZ/" target="_blank" rel="noopener" data-arch="level-six-aw25">
+            <a class="arch__link" href="https://www.instagram.com/p/DRAwSy0DRnZ/" target="_blank" rel="noopener" data-category="Moda" data-arch="level-six-aw25">
               <span class="arch__media"><img src="assets/films/level-six-aw25-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/level-six-aw25.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Level Six</span>
               <span class="arch__kind">Fashion film · AW25 · 8 piezas</span>
@@ -332,7 +338,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/DLTc9iQx9fd/" target="_blank" rel="noopener" data-arch="level-six-latido-sur">
+            <a class="arch__link" href="https://www.instagram.com/p/DLTc9iQx9fd/" target="_blank" rel="noopener" data-category="Moda" data-arch="level-six-latido-sur">
               <span class="arch__media"><img src="assets/films/level-six-latido-sur-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/level-six-latido-sur.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Level Six</span>
               <span class="arch__kind">Latido sur · 8 piezas</span>
@@ -340,7 +346,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/DE3eR9nRvaZ/" target="_blank" rel="noopener" data-arch="yazuka-yzk24">
+            <a class="arch__link" href="https://www.instagram.com/p/DE3eR9nRvaZ/" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="yazuka-yzk24">
               <span class="arch__media"><img src="assets/films/yazuka-yzk24-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/yazuka-yzk24.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Yazuka</span>
               <span class="arch__kind">Film de campaña · YZK24 · 8 piezas</span>
@@ -348,7 +354,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/DEVuaRgxj3K/" target="_blank" rel="noopener" data-arch="abstracta-ss25">
+            <a class="arch__link" href="https://www.instagram.com/p/DEVuaRgxj3K/" target="_blank" rel="noopener" data-category="Moda" data-arch="abstracta-ss25">
               <span class="arch__media"><img src="assets/films/abstracta-ss25-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/abstracta-ss25.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Abstracta</span>
               <span class="arch__kind">Un amor de verano eterno · SS25 · 7 piezas</span>
@@ -356,7 +362,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/clan-eterea/01.mp4" target="_blank" rel="noopener" data-arch="clan-eterea">
+            <a class="arch__link" href="assets/archivo/clan-eterea/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-eterea">
               <span class="arch__media"><img src="assets/archivo/clan-eterea/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/clan-eterea/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Fashion film · Etérea · 9 piezas</span>
@@ -364,7 +370,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/erre-pv25/01.mp4" target="_blank" rel="noopener" data-arch="erre-pv25">
+            <a class="arch__link" href="assets/archivo/erre-pv25/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="erre-pv25">
               <span class="arch__media"><img src="assets/archivo/erre-pv25/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/erre-pv25/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Erre</span>
               <span class="arch__kind">Fashion film · PV25/26 · 9 piezas</span>
@@ -372,7 +378,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/level-six-pv25/01.mp4" target="_blank" rel="noopener" data-arch="level-six-pv25">
+            <a class="arch__link" href="assets/archivo/level-six-pv25/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="level-six-pv25">
               <span class="arch__media"><img src="assets/archivo/level-six-pv25/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/level-six-pv25/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Level Six</span>
               <span class="arch__kind">Fashion film · Primavera Verano · 9 piezas</span>
@@ -380,7 +386,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/patopampa-invierno-25/01.mp4" target="_blank" rel="noopener" data-arch="patopampa-invierno-25">
+            <a class="arch__link" href="assets/archivo/patopampa-invierno-25/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="patopampa-invierno-25">
               <span class="arch__media"><img src="assets/archivo/patopampa-invierno-25/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/patopampa-invierno-25/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Patopampa</span>
               <span class="arch__kind">Fashion film · Invierno 25 · 8 piezas</span>
@@ -388,7 +394,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/patopampa-alto-invierno/01.mp4" target="_blank" rel="noopener" data-arch="patopampa-alto-invierno">
+            <a class="arch__link" href="assets/archivo/patopampa-alto-invierno/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="patopampa-alto-invierno">
               <span class="arch__media"><img src="assets/archivo/patopampa-alto-invierno/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/patopampa-alto-invierno/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Patopampa</span>
               <span class="arch__kind">Fashion film · Alto Invierno · 8 piezas</span>
@@ -396,7 +402,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/patopampa-alto-verano/01.mp4" target="_blank" rel="noopener" data-arch="patopampa-alto-verano">
+            <a class="arch__link" href="assets/archivo/patopampa-alto-verano/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="patopampa-alto-verano">
               <span class="arch__media"><img src="assets/archivo/patopampa-alto-verano/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/patopampa-alto-verano/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Patopampa</span>
               <span class="arch__kind">Fashion film · Alto Verano y Navidad · 6 piezas</span>
@@ -404,7 +410,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/jb-sur/01.mp4" target="_blank" rel="noopener" data-arch="jb-sur">
+            <a class="arch__link" href="assets/archivo/jb-sur/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="jb-sur">
               <span class="arch__media"><img src="assets/archivo/jb-sur/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/jb-sur/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">JB Sur</span>
               <span class="arch__kind">Film de arquitectura · Saint Jordi · 6 piezas</span>
@@ -412,7 +418,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/clan-essential-aw25/01.mp4" target="_blank" rel="noopener" data-arch="clan-essential-aw25">
+            <a class="arch__link" href="assets/archivo/clan-essential-aw25/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-essential-aw25">
               <span class="arch__media"><img src="assets/archivo/clan-essential-aw25/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/clan-essential-aw25/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Fashion film · Essential AW25 · 6 piezas</span>
@@ -420,7 +426,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/clan-outdoor-los-gigantes/01.mp4" target="_blank" rel="noopener" data-arch="clan-outdoor-los-gigantes">
+            <a class="arch__link" href="assets/archivo/clan-outdoor-los-gigantes/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-outdoor-los-gigantes">
               <span class="arch__media"><img src="assets/archivo/clan-outdoor-los-gigantes/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/clan-outdoor-los-gigantes/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Fashion film · Outdoor Los Gigantes · 6 piezas</span>
@@ -428,7 +434,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/clan-liquid/01.mp4" target="_blank" rel="noopener" data-arch="clan-liquid">
+            <a class="arch__link" href="assets/archivo/clan-liquid/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-liquid">
               <span class="arch__media"><img src="assets/archivo/clan-liquid/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/clan-liquid/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Fashion film · Liquid · 6 piezas</span>
@@ -436,7 +442,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/clan-deportes-2025/01.mp4" target="_blank" rel="noopener" data-arch="clan-deportes-2025">
+            <a class="arch__link" href="assets/archivo/clan-deportes-2025/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-deportes-2025">
               <span class="arch__media"><img src="assets/archivo/clan-deportes-2025/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/clan-deportes-2025/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Fashion films · On the Line, Tenis, Run &amp; Fun y Pilates · 6 piezas</span>
@@ -444,7 +450,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/dromo-2025/01.mp4" target="_blank" rel="noopener" data-arch="dromo-2025">
+            <a class="arch__link" href="assets/archivo/dromo-2025/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="dromo-2025">
               <span class="arch__media"><img src="assets/archivo/dromo-2025/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/dromo-2025/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Dromo</span>
               <span class="arch__kind">Fashion film · Drops 01, 02 y 04 · 6 piezas</span>
@@ -452,7 +458,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/uttzia-2025/01.mp4" target="_blank" rel="noopener" data-arch="uttzia-2025">
+            <a class="arch__link" href="assets/archivo/uttzia-2025/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="uttzia-2025">
               <span class="arch__media"><img src="assets/archivo/uttzia-2025/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/uttzia-2025/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Uttzia</span>
               <span class="arch__kind">Fashion film · Drops 01, 02 y 03 · 6 piezas</span>
@@ -460,7 +466,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/casa-doce/01.mp4" target="_blank" rel="noopener" data-arch="casa-doce">
+            <a class="arch__link" href="assets/archivo/casa-doce/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="casa-doce">
               <span class="arch__media"><img src="assets/archivo/casa-doce/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/casa-doce/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Casa Doce</span>
               <span class="arch__kind">Film de interiorismo · 6 piezas</span>
@@ -468,7 +474,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/casa-foa-2025/01.mp4" target="_blank" rel="noopener" data-arch="casa-foa-2025">
+            <a class="arch__link" href="assets/archivo/casa-foa-2025/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="casa-foa-2025">
               <span class="arch__media"><img src="assets/archivo/casa-foa-2025/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/casa-foa-2025/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Casa FOA</span>
               <span class="arch__kind">Edición Academia Village · 6 piezas</span>
@@ -476,7 +482,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/parfumerier-olmos/01.mp4" target="_blank" rel="noopener" data-arch="parfumerier-olmos">
+            <a class="arch__link" href="assets/archivo/parfumerier-olmos/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="parfumerier-olmos">
               <span class="arch__media"><img src="assets/archivo/parfumerier-olmos/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/parfumerier-olmos/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Parfumerier</span>
               <span class="arch__kind">Film institucional · Patio Olmos · 6 piezas</span>
@@ -484,7 +490,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/tacataca-2025/01.mp4" target="_blank" rel="noopener" data-arch="tacataca-2025">
+            <a class="arch__link" href="assets/archivo/tacataca-2025/01.mp4" target="_blank" rel="noopener" data-category="Turismo y paisajes" data-arch="tacataca-2025">
               <span class="arch__media"><img src="assets/archivo/tacataca-2025/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/tacataca-2025/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Taca Taca</span>
               <span class="arch__kind">Film de turismo · El Durazno y Hotel VCP · 6 piezas</span>
@@ -497,7 +503,7 @@
         <h3 class="arch__y">2024</h3>
         <ul class="arch__grid">
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/DBMRnXox9RN/" target="_blank" rel="noopener" data-arch="dolores-reynal-2024">
+            <a class="arch__link" href="https://www.instagram.com/p/DBMRnXox9RN/" target="_blank" rel="noopener" data-category="Moda" data-arch="dolores-reynal-2024">
               <span class="arch__media"><img src="assets/films/dolores-reynal-2024-380.jpg" loading="lazy" decoding="async" alt=""></span>
               <span class="arch__title">Dolores Reynal</span>
               <span class="arch__kind">Fashion film · La Cumbre · 7 piezas</span>
@@ -505,7 +511,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/C_eJJ3lRWxk/" target="_blank" rel="noopener" data-arch="denim-studio">
+            <a class="arch__link" href="https://www.instagram.com/p/C_eJJ3lRWxk/" target="_blank" rel="noopener" data-category="Moda" data-arch="denim-studio">
               <span class="arch__media"><img src="assets/films/denim-studio-380.jpg" loading="lazy" decoding="async" alt=""></span>
               <span class="arch__title">Denim Studio</span>
               <span class="arch__kind">Film y edición · Tejano Stores · 8 piezas</span>
@@ -513,7 +519,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/C9dfBktRSIg/" target="_blank" rel="noopener" data-arch="hielo-y-aventura">
+            <a class="arch__link" href="https://www.instagram.com/p/C9dfBktRSIg/" target="_blank" rel="noopener" data-category="Turismo y paisajes" data-arch="hielo-y-aventura">
               <span class="arch__media"><img src="assets/films/hielo-y-aventura-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/hielo-y-aventura.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Hielo y Aventura</span>
               <span class="arch__kind">Con Outdoor Partners · El Calafate · 8 piezas</span>
@@ -521,7 +527,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/p/C6KW3wyR9rB/" target="_blank" rel="noopener" data-arch="clan-ss24">
+            <a class="arch__link" href="https://www.instagram.com/p/C6KW3wyR9rB/" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-ss24">
               <span class="arch__media"><img src="assets/films/clan-ss24-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/clan-ss24.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Essence · SS24 · 7 piezas</span>
@@ -529,7 +535,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/casa-foa-2024/01.mp4" target="_blank" rel="noopener" data-arch="casa-foa-2024">
+            <a class="arch__link" href="assets/archivo/casa-foa-2024/01.mp4" target="_blank" rel="noopener" data-category="Arquitectura e interiores" data-arch="casa-foa-2024">
               <span class="arch__media"><img src="assets/archivo/casa-foa-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/casa-foa-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Casa FOA</span>
               <span class="arch__kind">Edición Pocito · 7 piezas</span>
@@ -537,7 +543,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/21-de-septiembre-2024/01.mp4" target="_blank" rel="noopener" data-arch="21-de-septiembre-2024">
+            <a class="arch__link" href="assets/archivo/21-de-septiembre-2024/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="21-de-septiembre-2024">
               <span class="arch__media"><img src="assets/archivo/21-de-septiembre-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/21-de-septiembre-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">21 de Septiembre</span>
               <span class="arch__kind">Film de campaña · Uniformes · 6 piezas</span>
@@ -545,7 +551,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/abstracta-2024/01.mp4" target="_blank" rel="noopener" data-arch="abstracta-2024">
+            <a class="arch__link" href="assets/archivo/abstracta-2024/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="abstracta-2024">
               <span class="arch__media"><img src="assets/archivo/abstracta-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/abstracta-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Abstracta</span>
               <span class="arch__kind">Fashion film · 2024 · 6 piezas</span>
@@ -553,7 +559,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/af-oi24/02.mp4" target="_blank" rel="noopener" data-arch="af-oi24">
+            <a class="arch__link" href="assets/archivo/af-oi24/02.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="af-oi24">
               <span class="arch__media"><img src="assets/archivo/af-oi24/02.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/af-oi24/02.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">AF Jeans</span>
               <span class="arch__kind">Fashion film · OI24 · 3 piezas</span>
@@ -561,7 +567,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/clan-2024/01.mp4" target="_blank" rel="noopener" data-arch="clan-2024">
+            <a class="arch__link" href="assets/archivo/clan-2024/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-2024">
               <span class="arch__media"><img src="assets/archivo/clan-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/clan-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">Fashion films · 2024 · 8 piezas</span>
@@ -569,7 +575,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/gonorth-oi24/01.mp4" target="_blank" rel="noopener" data-arch="gonorth-oi24">
+            <a class="arch__link" href="assets/archivo/gonorth-oi24/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="gonorth-oi24">
               <span class="arch__media"><img src="assets/archivo/gonorth-oi24/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/gonorth-oi24/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">GoNorth</span>
               <span class="arch__kind">Fashion film · OI24 · 6 piezas</span>
@@ -577,7 +583,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/miadenim-oi24/01.mp4" target="_blank" rel="noopener" data-arch="miadenim-oi24">
+            <a class="arch__link" href="assets/archivo/miadenim-oi24/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="miadenim-oi24">
               <span class="arch__media"><img src="assets/archivo/miadenim-oi24/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/miadenim-oi24/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Mia Denim</span>
               <span class="arch__kind">Fashion film · OI24 · 6 piezas</span>
@@ -585,7 +591,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/ncs-2024/01.mp4" target="_blank" rel="noopener" data-arch="ncs-2024">
+            <a class="arch__link" href="assets/archivo/ncs-2024/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="ncs-2024">
               <span class="arch__media"><img src="assets/archivo/ncs-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/ncs-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">NCS</span>
               <span class="arch__kind">Fashion film · En foco · 6 piezas</span>
@@ -593,7 +599,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/vaires-2024/01.mp4" target="_blank" rel="noopener" data-arch="vaires-2024">
+            <a class="arch__link" href="assets/archivo/vaires-2024/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="vaires-2024">
               <span class="arch__media"><img src="assets/archivo/vaires-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/vaires-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Vaires</span>
               <span class="arch__kind">Fashion film · 2024 · 6 piezas</span>
@@ -601,7 +607,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/vas-2024/01.mp4" target="_blank" rel="noopener" data-arch="vas-2024">
+            <a class="arch__link" href="assets/archivo/vas-2024/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="vas-2024">
               <span class="arch__media"><img src="assets/archivo/vas-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/vas-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">VAS</span>
               <span class="arch__kind">Film institucional · 6 piezas</span>
@@ -609,7 +615,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/bresh-2024/01.mp4" target="_blank" rel="noopener" data-arch="bresh-2024">
+            <a class="arch__link" href="assets/archivo/bresh-2024/01.mp4" target="_blank" rel="noopener" data-category="Eventos" data-arch="bresh-2024">
               <span class="arch__media"><img src="assets/archivo/bresh-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/bresh-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Bresh</span>
               <span class="arch__kind">Cobertura · Cosquín Rock y Plaza de la Música · 5 piezas</span>
@@ -617,7 +623,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/sierra-2024/01.mp4" target="_blank" rel="noopener" data-arch="sierra-2024">
+            <a class="arch__link" href="assets/archivo/sierra-2024/01.mp4" target="_blank" rel="noopener" data-category="Eventos" data-arch="sierra-2024">
               <span class="arch__media"><img src="assets/archivo/sierra-2024/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/sierra-2024/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Sierra</span>
               <span class="arch__kind">Film de evento · Showroom · 5 piezas</span>
@@ -630,7 +636,7 @@
         <h3 class="arch__y">2023</h3>
         <ul class="arch__grid">
           <li class="arch__item">
-            <a class="arch__link" href="https://www.instagram.com/reel/CryaOJcA-w2/" target="_blank" rel="noopener" data-arch="clan-oi23">
+            <a class="arch__link" href="https://www.instagram.com/reel/CryaOJcA-w2/" target="_blank" rel="noopener" data-category="Moda" data-arch="clan-oi23">
               <span class="arch__media"><img src="assets/films/clan-oi23-poster.jpg" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/films/clan-oi23.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Clan</span>
               <span class="arch__kind">The Future Is Now · OT/INV 23 · 1 pieza</span>
@@ -638,7 +644,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/dromo-ss2324/01.mp4" target="_blank" rel="noopener" data-arch="dromo-ss2324">
+            <a class="arch__link" href="assets/archivo/dromo-ss2324/01.mp4" target="_blank" rel="noopener" data-category="Moda" data-arch="dromo-ss2324">
               <span class="arch__media"><img src="assets/archivo/dromo-ss2324/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/dromo-ss2324/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Dromo</span>
               <span class="arch__kind">Fashion film · SS23/24 · 6 piezas</span>
@@ -646,7 +652,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/cordoba-shopping-2023/01.mp4" target="_blank" rel="noopener" data-arch="cordoba-shopping-2023">
+            <a class="arch__link" href="assets/archivo/cordoba-shopping-2023/01.mp4" target="_blank" rel="noopener" data-category="Marcas y productos" data-arch="cordoba-shopping-2023">
               <span class="arch__media"><img src="assets/archivo/cordoba-shopping-2023/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/cordoba-shopping-2023/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Córdoba Shopping</span>
               <span class="arch__kind">Film de campaña · 2023 · 6 piezas</span>
@@ -654,7 +660,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/cafe-de-popolo-2023/01.mp4" target="_blank" rel="noopener" data-arch="cafe-de-popolo-2023">
+            <a class="arch__link" href="assets/archivo/cafe-de-popolo-2023/01.mp4" target="_blank" rel="noopener" data-category="Gastronomía" data-arch="cafe-de-popolo-2023">
               <span class="arch__media"><img src="assets/archivo/cafe-de-popolo-2023/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/cafe-de-popolo-2023/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Café de Pópolo</span>
               <span class="arch__kind">Film gastronómico · 6 piezas</span>
@@ -662,7 +668,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/selah-2023/01.mp4" target="_blank" rel="noopener" data-arch="selah-2023">
+            <a class="arch__link" href="assets/archivo/selah-2023/01.mp4" target="_blank" rel="noopener" data-category="Gastronomía" data-arch="selah-2023">
               <span class="arch__media"><img src="assets/archivo/selah-2023/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/selah-2023/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">Selah</span>
               <span class="arch__kind">Film gastronómico · 6 piezas</span>
@@ -670,7 +676,7 @@
             </a>
           </li>
           <li class="arch__item">
-            <a class="arch__link" href="assets/archivo/tedx-cordoba-2023/01.mp4" target="_blank" rel="noopener" data-arch="tedx-cordoba-2023">
+            <a class="arch__link" href="assets/archivo/tedx-cordoba-2023/01.mp4" target="_blank" rel="noopener" data-category="Eventos" data-arch="tedx-cordoba-2023">
               <span class="arch__media"><img src="assets/archivo/tedx-cordoba-2023/01.webp" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="assets/archivo/tedx-cordoba-2023/01.mp4" aria-hidden="true" tabindex="-1"></video></span>
               <span class="arch__title">TEDx Córdoba</span>
               <span class="arch__kind">Cobertura de evento · 6 piezas</span>
@@ -3660,14 +3666,14 @@
       <h2 id="services-h">Servicios</h2>
       <ul class="rows">
         <li>
-          <a class="row" href="#archivo">
+          <a class="row" href="https://www.instagram.com/p/DWzYbK3jRAm/" data-example="maycla-aw26">
             <span class="row__name">Fashion films</span>
             <span class="row__text">Campañas de temporada para marcas de moda, como Maycla, Level Six o Clan.</span>
             <span class="row__go"><span class="pill pill--row" aria-hidden="true"><img src="assets/films/row-fashion.webp" width="208" height="90" alt="" loading="lazy" decoding="async"></span>Ver archivo<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
           </a>
         </li>
         <li>
-          <a class="row" href="#archivo">
+          <a class="row" href="https://www.instagram.com/p/C9dfBktRSIg/" data-example="hielo-y-aventura">
             <span class="row__name">Filmación y edición</span>
             <span class="row__text">Rodaje y montaje en locación, como el de Hielo y Aventura en El Calafate.</span>
             <span class="row__go"><span class="pill pill--row" aria-hidden="true"><img src="assets/films/row-location.webp" width="208" height="90" alt="" loading="lazy" decoding="async"></span>Ver archivo<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg></span>

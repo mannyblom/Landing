@@ -103,9 +103,9 @@
   <section class="hero" id="inicio" aria-labelledby="hero-h" data-hero>
     <div class="wrap hero__wrap">
       <h1 class="hero__title" id="hero-h" aria-label="Filmmaker y motion designer en Córdoba">
-        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="k">Filmmaker y</span><span class="pill" data-pill="0"><img src="assets/work/fieles-404.jpg" srcset="assets/work/fieles-404.jpg 404w, assets/work/fieles-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 62% 46%"><img src="assets/work/naranja-x-404.jpg" srcset="assets/work/naranja-x-404.jpg 404w, assets/work/naranja-x-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 18% 26%"></span></span></span>
+        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="k">Filmmaker y</span><span class="pill" data-pill="0"><img fetchpriority="high" src="assets/work/fieles-404.jpg" srcset="assets/work/fieles-404.jpg 404w, assets/work/fieles-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 62% 46%"><img src="assets/work/naranja-x-404.jpg" srcset="assets/work/naranja-x-404.jpg 404w, assets/work/naranja-x-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 18% 26%"></span></span></span>
         <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="k">motion designer</span></span></span>
-        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="pill" data-pill="1"><img src="assets/work/livingtree-404.jpg" srcset="assets/work/livingtree-404.jpg 404w, assets/work/livingtree-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 50% 18%"><img src="assets/work/healthy-baby-404.jpg" srcset="assets/work/healthy-baby-404.jpg 404w, assets/work/healthy-baby-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 50% 64%"></span><span class="k">en Córdoba</span></span></span>
+        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="pill" data-pill="1"><img fetchpriority="high" src="assets/work/livingtree-404.jpg" srcset="assets/work/livingtree-404.jpg 404w, assets/work/livingtree-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 50% 18%"><img src="assets/work/healthy-baby-404.jpg" srcset="assets/work/healthy-baby-404.jpg 404w, assets/work/healthy-baby-808.jpg 808w" sizes="(min-width: 1024px) 280px, 120px" width="808" height="632" alt="" style="object-position: 50% 64%"></span><span class="k">en Córdoba</span></span></span>
       </h1>
 
       <div class="hero__foot">
@@ -128,8 +128,8 @@
        (hoy usa el mismo video de prueba que Film). -->
   <section class="showreel" aria-label="Video" data-showreel>
     <div class="showreel__frame">
-      <video class="showreel__video" src="assets/video/showreel.mp4" poster="assets/video/showreel-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Reel de motion design (video de prueba)"></video>
-      <button class="showreel__toggle" type="button" data-showreel-toggle aria-pressed="false" hidden>Pausar</button>
+      <video class="showreel__video" src="assets/video/showreel.mp4" poster="assets/video/showreel-poster.jpg" controls muted loop playsinline preload="none" aria-label="Reel de motion design (video de prueba)"></video>
+      <button class="showreel__toggle" type="button" data-showreel-toggle hidden>Pausar</button>
     </div>
   </section>
 
@@ -142,6 +142,11 @@
         <h2 id="arch-h">Archivo</h2>
         <p class="arch__total">30 proyectos · 2022–2026</p>
       </div>
+      <div class="arch__tools" role="search" aria-label="Archivo" hidden>
+        <input type="search" aria-label="Buscar por nombre, tipo o año" placeholder="Buscar por nombre, tipo o año">
+        <button type="button" disabled>Limpiar</button>
+      </div>
+      <p class="arch__empty" hidden>No hay coincidencias. Probá con otro nombre o año.</p>
       <div class="arch__year">
         <h3 class="arch__y">2026</h3>
         <ul class="arch__grid">

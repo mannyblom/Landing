@@ -8,6 +8,55 @@
 
 const BASE = 'assets/archivo/';
 
+const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
+
+function initFilters(links, data) {
+  const section = document.querySelector('#archivo');
+  const tools = section.querySelector('.arch__tools');
+  const input = tools.querySelector('input');
+  const select = tools.querySelector('select');
+  const reset = tools.querySelector('button');
+  const total = section.querySelector('.arch__total');
+  const initial = total.textContent;
+  const empty = section.querySelector('.arch__empty');
+  const years = [...section.querySelectorAll('.arch__year')];
+  const cards = links.map((link) => {
+    const { arch, category = '' } = link.dataset;
+    const work = data[arch];
+    return { item: link.closest('.arch__item'), category,
+      text: normalize([work.title, work.kind, work.year, category, arch.replaceAll('-', ' ')].join(' ')) };
+  });
+  if (select) {
+    const categories = new Set(cards.map((card) => card.category).filter(Boolean));
+    [...categories].sort((a, b) => a.localeCompare(b, 'es')).forEach((name) => select.add(new Option(name, name)));
+  }
+  const update = () => {
+    const words = normalize(input.value).split(/\s+/);
+    let count = 0;
+    for (const card of cards) {
+      card.item.hidden = Boolean(select?.value && select.value !== card.category)
+        || !words.every((word) => card.text.includes(word));
+      if (!card.item.hidden) count++;
+    }
+    years.forEach((year) => { year.hidden = !year.querySelector('.arch__item:not([hidden])'); });
+    empty.hidden = count > 0;
+    reset.disabled = !input.value && !select?.value;
+    total.textContent = reset.disabled ? initial : `${count} de ${cards.length}`;
+    window.ScrollTrigger?.refresh();
+  };
+  tools.hidden = false;
+  total.setAttribute('role', 'status');
+  input.addEventListener('input', update);
+  select?.addEventListener('change', update);
+  reset.addEventListener('click', () => {
+    input.value = '';
+    if (select) select.value = '';
+    input.focus({ preventScroll: true });
+    update();
+  });
+  if (input.value || select?.value) update();
+}
+
 export function initArchive(gsap) {
   const dialog = document.querySelector('[data-viewer]');
   const dataEl = document.getElementById('archivo-data');
@@ -15,9 +64,10 @@ export function initArchive(gsap) {
 
   let data;
   try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
-  const order = Object.keys(data);
+  let order = [];
   const links = [...document.querySelectorAll('[data-arch]')].filter((l) => data[l.dataset.arch]);
   if (!links.length) return;
+  initFilters(links, data);
   const mediaOf = (tile) => tile.querySelector('.arch__media, .film__media') || tile;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -145,6 +195,10 @@ export function initArchive(gsap) {
   };
 
   const open = (slug, tile) => {
+    // Desde Servicios se puede ver un ejemplo aunque el Archivo esté filtrado.
+    order = links.filter((link) => tile.dataset.example || !link.closest('[hidden]'))
+      .map((link) => link.dataset.arch);
+    el('next-work').hidden = order.length < 2;
     from = tile;
     fill(slug);
     dialog.showModal();
@@ -179,12 +233,18 @@ export function initArchive(gsap) {
     e.preventDefault();
     open(link.dataset.arch, link);
   }));
+  document.querySelectorAll('[data-example]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !data[link.dataset.example]) return;
+      e.preventDefault();
+      open(link.dataset.example, link);
+    });
+  });
   el('close').addEventListener('click', close);
   el('prev').addEventListener('click', () => goTo(index - 1));
   el('next').addEventListener('click', () => goTo(index + 1));
   el('next-work').addEventListener('click', () => {
     const next = order[(order.indexOf(current) + 1) % order.length];
-    from = links.find((l) => l.dataset.arch === next) || from;
     if (animate()) {
       gsap.to(slides, { autoAlpha: 0, x: -60, duration: 0.35, ease: 'power2.in', stagger: 0.03, onComplete: () => {
         fill(next);
