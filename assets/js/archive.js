@@ -1,7 +1,8 @@
+import { buildCollections, campaignLabel, period, projectCount } from './collections.js';
 import { t } from './i18n.js';
 import { viewerPlayback } from './viewer-playback.js';
 
-/* Archivo: grilla de todos los trabajos por año y un visor a pantalla completa.
+/* Archivo: colecciones por marca, vista por año y visor a pantalla completa.
    El mismo visor abre los proyectos de la página de Motion: sirve cualquier enlace con data-arch
    cuyo trabajo esté en el JSON #archivo-data de la página.
    - Con mouse, el cuadro reproduce su loop mientras el puntero está encima.
@@ -18,7 +19,12 @@ function initFilters(links, data) {
   const tools = section.querySelector('.arch__tools');
   const input = tools.querySelector('input');
   const select = tools.querySelector('select');
-  const reset = tools.querySelector('button');
+  const reset = tools.querySelector('[data-reset]');
+  const modes = tools.querySelectorAll('[data-view]');
+  const grid = section.querySelector('.arch__collections');
+  const groups = buildCollections(links, data);
+  grid.append(...groups.map(group => group.item));
+  let grouped = true;
   const total = section.querySelector('.arch__total');
   const initial = total.textContent;
   const empty = section.querySelector('.arch__empty');
@@ -26,7 +32,7 @@ function initFilters(links, data) {
   const cards = links.map((link) => {
     const { arch, category = '' } = link.dataset;
     const work = data[arch];
-    return { item: link.closest('.arch__item'), category,
+    return { arch, item: link.closest('.arch__item'), category,
       text: normalize([work.title, work.kind, work.year, category, arch.replaceAll('-', ' ')].join(' ')) };
   });
   if (select) {
@@ -36,16 +42,30 @@ function initFilters(links, data) {
   let refreshTimer;
   const update = () => {
     const words = normalize(input.value).split(/\s+/);
-    let count = 0;
+    const matches = new Set();
     for (const card of cards) {
       card.item.hidden = Boolean(select?.value && select.value !== card.category)
         || !words.every((word) => card.text.includes(word));
-      if (!card.item.hidden) count++;
+      if (!card.item.hidden) matches.add(card.arch);
     }
-    years.forEach((year) => { year.hidden = !year.querySelector('.arch__item:not([hidden])'); });
-    empty.hidden = count > 0;
+    years.forEach((year) => { year.hidden = grouped || !year.querySelector('.arch__item:not([hidden])'); });
+    grid.hidden = !grouped;
+    let count = 0;
+    for (const { slugs, item, link } of groups) {
+      const first = slugs.find(slug => matches.has(slug));
+      item.hidden = !first;
+      if (first) {
+        link.dataset.arch = first;
+        link.href = '#proyecto/' + first;
+        count++;
+      }
+    }
+    empty.hidden = matches.size > 0;
+    modes.forEach(button => button.setAttribute('aria-pressed', String(grouped === (button.dataset.view === 'brand'))));
     reset.disabled = !input.value && !select?.value;
-    total.textContent = reset.disabled ? initial : `${count} ${t('de', 'of')} ${cards.length}`;
+    const collections = count === 1 ? t('colección', 'collection') : t('colecciones', 'collections');
+    const summary = reset.disabled ? initial : projectCount(matches.size);
+    total.textContent = grouped ? count + ' ' + collections + ' · ' + summary : summary;
     clearTimeout(refreshTimer);
     refreshTimer = setTimeout(() => window.ScrollTrigger?.refresh(), 120);
   };
@@ -59,7 +79,23 @@ function initFilters(links, data) {
     input.focus({ preventScroll: true });
     update();
   });
-  if (input.value || select?.value) update();
+  modes.forEach(button => button.addEventListener('click', () => {
+    grouped = button.dataset.view === 'brand';
+    update();
+  }));
+  update();
+  return {
+    groups,
+    // El filtro decide qué marcas aparecen y por cuál proyecto se entra.
+    // Una vez dentro de una marca siempre se puede explorar su colección completa.
+    sequence(all) {
+      if (all || grouped) return groups.filter(g => all || !g.item.hidden).map(g => ({
+        slugs: g.slugs, first: all ? g.slugs[0] : g.link.dataset.arch,
+      }));
+      return cards.filter(card => !card.item.hidden).map(card => ({ slugs: [card.arch], first: card.arch }));
+    },
+    byBrand: () => grouped,
+  };
 }
 
 export function initArchive(gsap) {
@@ -72,14 +108,26 @@ export function initArchive(gsap) {
   let order = [];
   const links = [...document.querySelectorAll('[data-arch]')].filter((l) => data[l.dataset.arch]);
   if (!links.length) return;
-  initFilters(links, data);
-  const mediaOf = (tile) => tile.querySelector('.arch__media, .film__media') || tile;
+  const archive = initFilters(links, data);
+  const allLinks = [...links, ...archive.groups.map(group => group.link)];
+  if (document.documentElement.classList.contains('defer-thumbs')) {
+    const nearby = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-near');
+        nearby.unobserve(entry.target);
+      }
+    }, { rootMargin: '600px 0px' });
+    document.querySelectorAll('.arch__media').forEach((tile) => nearby.observe(tile));
+    document.documentElement.setAttribute('data-thumbs-ready', '');
+  }
+  const mediaOf = (tile) => tile.querySelector('.arch__media') || tile;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const animate = () => Boolean(gsap) && !reduce.matches;
 
   /* ---------- Vista previa al pasar el mouse ---------- */
-  links.forEach((link) => {
+  allLinks.forEach((link) => {
     const video = link.querySelector('video[data-src]');
     if (!video) return;
     link.addEventListener('pointerenter', () => {
@@ -97,6 +145,42 @@ export function initArchive(gsap) {
   const root = document.documentElement;
   const stage = dialog.querySelector('[data-v-stage]');
   const el = (k) => dialog.querySelector(`[data-v-${k}]`);
+  const campaigns = dialog.querySelector('.campaigns');
+  const list = campaigns.querySelector('.campaigns__list');
+  const more = campaigns.querySelector('[data-more]');
+  let collection;
+  function positionCampaign() {
+    if (!dialog.open || campaigns.hidden) return;
+    const selected = list.querySelector('[aria-pressed="true"]');
+    more.hidden = list.scrollWidth <= campaigns.clientWidth;
+    if (selected) list.scrollLeft = selected.offsetLeft - (list.clientWidth - selected.offsetWidth) / 2;
+  }
+  function renderCampaigns(slug) {
+    const group = order.find(entry => entry.slugs.includes(slug));
+    campaigns.hidden = group.slugs.length < 2;
+    if (collection !== group) {
+      collection = group;
+      list.replaceChildren();
+      if (campaigns.hidden) return;
+      for (const id of group.slugs) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.project = id;
+        button.textContent = campaignLabel(data[id]);
+        list.append(button);
+      }
+    }
+    for (const button of list.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.project === slug));
+    }
+    positionCampaign();
+  }
+  new ResizeObserver(positionCampaign).observe(campaigns);
+  more.addEventListener('click', () => {
+    const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+    list.scrollTo({ left: atEnd ? 0 : list.scrollLeft + list.clientWidth * 0.8,
+      behavior: reduce.matches ? 'instant' : 'smooth' });
+  });
   const title = el('title');
   const kind = el('kind');
   const year = el('year');
@@ -109,7 +193,7 @@ export function initArchive(gsap) {
   const playback = viewerPlayback(dialog, stage, reduce);
   let closing = false;
   let changeTween = null;
-  let centers = [];
+  let positions = [];
   let statusTimer;
   const projectHash = (slug) => '#proyecto/' + encodeURIComponent(slug);
   const status = el('status');
@@ -149,8 +233,9 @@ export function initArchive(gsap) {
     const work = data[slug];
     current = slug;
     title.textContent = work.title;
-    kind.textContent = work.kind;
-    year.textContent = work.year;
+    renderCampaigns(slug);
+    kind.textContent = campaigns.hidden ? work.kind : projectCount(collection.slugs.length);
+    year.textContent = period(collection.slugs, data);
     ig.href = work.href || '#';
     ig.hidden = !work.href; // un trabajo sin publicación no muestra el enlace
     el('role').textContent = work.role || '';
@@ -189,14 +274,20 @@ export function initArchive(gsap) {
     toStart();
   };
 
-  // Centramos también los extremos para que cada flecha tenga un destino distinto.
+  // En escritorio las colecciones arrancan alineadas con el título. En móvil
+  // y para trabajos individuales se mantiene el centrado original.
   const measure = () => {
     if (!dialog.open || !slides.length) return;
-    const half = stage.clientWidth / 2;
-    stage.style.paddingLeft = Math.max(0, half - slides[0].offsetWidth / 2) + 'px';
-    stage.style.paddingRight = Math.max(0, half - slides.at(-1).offsetWidth / 2) + 'px';
-    centers = slides.map((slide) => slide.offsetLeft + slide.offsetWidth / 2 - half);
-    stage.scrollTo({ left: centers[index], behavior: 'instant' });
+    const width = stage.clientWidth;
+    const aligned = !campaigns.hidden && width >= 1024 && slides.length > 1;
+    const inset = aligned ? campaigns.offsetLeft : 0;
+    stage.classList.toggle('is-aligned', aligned);
+    stage.style.scrollPaddingLeft = inset + 'px';
+    stage.style.paddingLeft = (aligned ? inset : (width - slides[0].offsetWidth) / 2) + 'px';
+    const remaining = width - slides.at(-1).offsetWidth;
+    stage.style.paddingRight = (aligned ? Math.max(0, remaining - inset) : remaining / 2) + 'px';
+    positions = slides.map(slide => slide.offsetLeft - (aligned ? inset : (width - slide.offsetWidth) / 2));
+    stage.scrollTo({ left: positions[index], behavior: 'instant' });
   };
   new ResizeObserver(measure).observe(stage);
 
@@ -207,7 +298,7 @@ export function initArchive(gsap) {
     scrollTimer = setTimeout(() => {
       if (!dialog.open || changeTween || closing) return;
       const left = stage.scrollLeft;
-      const best = centers.reduce((a, x, i) => Math.abs(x - left) < Math.abs(centers[a] - left) ? i : a, 0);
+      const best = positions.reduce((a, x, i) => Math.abs(x - left) < Math.abs(positions[a] - left) ? i : a, 0);
       if (best !== index) { index = best; updateCount(); }
     }, 100);
   }, { passive: true });
@@ -215,22 +306,26 @@ export function initArchive(gsap) {
   const goTo = (i) => {
     if (closing || changeTween || i < 0 || i >= slides.length || i === index) return;
     index = i;
-    stage.scrollTo({ left: centers[index], behavior: reduce.matches ? 'instant' : 'smooth' });
+    stage.scrollTo({ left: positions[index], behavior: reduce.matches ? 'instant' : 'smooth' });
     updateCount();
   };
 
   stage.addEventListener('blur', () => stage.removeAttribute('data-quiet-focus'));
 
+  function setOrder(all) {
+    order = archive.sequence(all);
+    el('next-work').firstChild.nodeValue = all || archive.byBrand()
+      ? t('Siguiente marca', 'Next brand') : t('Siguiente trabajo', 'Next project');
+    el('next-work').hidden = order.length < 2;
+  }
+
   const open = (slug, tile, event) => {
     if (dialog.open) return;
     const direct = !event;
     if (!direct) history.pushState({ viewer: true }, '', projectHash(slug));
-    // Desde Servicios se puede ver un ejemplo aunque el Archivo esté filtrado.
-    order = links.filter((link) => direct || tile.dataset.example || !link.closest('[hidden]'))
-      .map((link) => link.dataset.arch);
-    el('next-work').hidden = order.length < 2;
+    setOrder(direct || Boolean(tile.dataset.example));
     from = direct ? null : tile;
-    links.forEach((link) => {
+    allLinks.forEach((link) => {
       if (link.classList.contains('is-previewing')) {
         link.querySelector('video')?.pause();
         link.classList.remove('is-previewing');
@@ -240,6 +335,7 @@ export function initArchive(gsap) {
     // Safari puede mostrar :focus-visible incluso cuando el foco viene de un clic.
     stage.toggleAttribute('data-quiet-focus', direct || event.detail > 0);
     dialog.showModal();
+    positionCampaign();
     root.classList.add('viewer-open');
     measure();
     if (animate() && from) {
@@ -277,7 +373,7 @@ export function initArchive(gsap) {
     } else finish();
   };
 
-  links.forEach((link) => link.addEventListener('click', (e) => {
+  allLinks.forEach((link) => link.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // abrir en otra pestaña sigue yendo a la publicación
     e.preventDefault();
     open(link.dataset.arch, link, e);
@@ -286,16 +382,22 @@ export function initArchive(gsap) {
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !data[link.dataset.example]) return;
       e.preventDefault();
-      open(link.dataset.example, link, e);
+      const slug = link.dataset.example;
+      const group = archive.groups.find(g => g.slugs.includes(slug));
+      open(link.closest('.brands') && group ? group.slugs[0] : slug, link, e);
     });
   });
+
   // Un solo paso en el historial por visita al visor, incluso al cambiar de trabajo.
   function syncLocation() {
     if (closing) return;
     const tile = links.find((link) => projectHash(link.dataset.arch) === location.hash);
     if (!tile) { close(); return; }
     if (!dialog.open) open(tile.dataset.arch, tile);
-    else if (current !== tile.dataset.arch) fill(tile.dataset.arch);
+    else if (current !== tile.dataset.arch) {
+      setOrder(true);
+      fill(tile.dataset.arch);
+    }
   }
   const requestClose = () => {
     if (closing) return;
@@ -312,7 +414,13 @@ export function initArchive(gsap) {
   el('next').addEventListener('click', () => goTo(index + 1));
   el('next-work').addEventListener('click', () => {
     if (closing || changeTween || order.length < 2) return;
-    const next = order[(order.indexOf(current) + 1) % order.length];
+    changeProject(order[(order.indexOf(collection) + 1) % order.length].first);
+  });
+  list.addEventListener('click', (event) => {
+    const slug = event.target.dataset.project;
+    if (slug && !closing && !changeTween && slug !== current) changeProject(slug);
+  });
+  function changeProject(next) {
     const advance = () => {
       changeTween = null;
       if (closing || !dialog.open || location.hash !== projectHash(current)) return;
@@ -325,10 +433,17 @@ export function initArchive(gsap) {
     gsap.killTweensOf(slides);
     changeTween = gsap.to(slides, { autoAlpha: 0, x: -60, duration: 0.35, ease: 'power2.in',
       stagger: { amount: 0.15 }, onComplete: advance });
-  });
+  }
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); requestClose(); });
   dialog.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (list.contains(e.target)) {
+      const buttons = [...list.children];
+      const i = buttons.indexOf(e.target);
+      const dest = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 };
+      if (Object.hasOwn(dest, e.key)) { e.preventDefault(); buttons[dest[e.key]]?.focus(); }
+      return;
+    }
     const targets = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1 };
     if (Object.hasOwn(targets, e.key)) { e.preventDefault(); goTo(targets[e.key]); }
   });

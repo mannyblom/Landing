@@ -1,11 +1,13 @@
 """Generate both static English pages from the Spanish HTML and archive data."""
 import json
+from html import unescape
 import re
-from pathlib import Path
+from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://mannyblom.vercel.app'
 TEXT = {
+    'Organizar archivo': 'Organize archive', 'Por marca': 'By brand', 'Por año': 'By year',
+    'Proyectos de la marca': 'Brand projects', 'Más proyectos de la marca': 'More brand projects',
     'Idioma': 'Language', 'Ver proyecto': 'View project',
     'Productos': 'Products', 'Interfaces': 'Interfaces',
     'Gráfica animada para marcas, como las piezas de Mobbex.': 'Motion graphics for brands, including Mobbex.',
@@ -40,8 +42,11 @@ TEXT = {
     'Filmación y edición': 'Filming and editing',
     'Rodaje y montaje en locación, como el de Hielo y Aventura en El Calafate.': 'Location shoots and editing, including Hielo y Aventura in El Calafate.',
     'Animación de producto e identidad gráfica, en su propia página.': 'Explore product animation and visual identity projects.',
-    'Contacto': 'Contact', 'Contame qué querés filmar o animar.': 'What would you like to film or animate?',
-    'Pasame las fechas y el alcance del proyecto. Viajo para rodajes en Sudamérica y puedo evaluar otros destinos según la producción.': 'Send me your timeline and project scope. I travel for shoots across South America and can consider other destinations depending on the project.',
+    'Marcas en el archivo': 'Featured brands',
+    'Contacto': 'Contact', '¿Qué querés filmar?': 'What would you like to shoot?',
+    'Contame qué tenés en mente, dónde sería el rodaje y para cuándo necesitás el video. Viajo por Sudamérica y evalúo otros destinos según el proyecto.': 'Tell me what you have in mind, where you’d like to shoot and when you need the video. I travel across South America and consider other destinations depending on the project.',
+    '¿Qué querés animar o editar?': 'What would you like to animate or edit?',
+    'Trabajo a distancia en edición de video y motion design. Contame qué piezas necesitás, con qué material contás y cuál es tu fecha de entrega.': 'I work remotely on video editing and motion design. Tell me what you need, what footage or design files you have and when you’d like the work delivered.',
     'Mail': 'Email', 'Copiar mail': 'Copy email', '(abre WhatsApp)': '(opens WhatsApp)',
     '(abre Instagram)': '(opens Instagram)', 'Pausar el nombre': 'Pause scrolling text',
     'Tipografía Archivo, de Omnibus-Type.': 'Archivo typeface by Omnibus-Type.',
@@ -81,42 +86,51 @@ def translate_kind(kind):
             parts[i] = part.replace(' y ', ' and ')
     return ' · '.join(parts)
 
-def build(motion):
-    source = ROOT / ('motion.html' if motion else 'index.html')
-    html = source.read_text()
+def contact_links(html, motion, english):
+    """Prefill drafts without changing the address or phone number."""
+    if english:
+        subject = 'Motion design and video editing inquiry' if motion else 'Film production inquiry'
+        intro = 'Hi Manny, are you available for a motion design or editing project?' if motion else 'Hi Manny, are you available for a shoot?'
+        details = ['Deliverables:', 'Available assets:'] if motion else ['Project:', 'Shoot location and dates:']
+        details += ['Delivery deadline:', 'Estimated budget (optional):']
+    else:
+        subject = 'Consulta de motion design y edición' if motion else 'Consulta de producción audiovisual'
+        intro = 'Hola Manny, ¿tenés disponibilidad para un proyecto de animación o edición?' if motion else 'Hola Manny, ¿tenés disponibilidad para un rodaje?'
+        details = ['Piezas que necesito:', 'Material disponible:'] if motion else ['Proyecto:', 'Lugar y fechas del rodaje:']
+        details += ['Fecha de entrega:', 'Presupuesto estimado (opcional):']
+    body = quote('\r\n'.join([intro, '', *details]), safe='')
+    email = f'?subject={quote(subject)}&amp;body={body}'
+    html = re.sub(r'(href="mailto:[^?"]+)\?[^"]*', lambda m: m[1] + email, html)
+    return re.sub(r'(href="https://wa.me/\d+\?text=)[^"]*', lambda m: m[1] + body, html)
+
+
+def translate(html, motion):
     es, en = ('/motion', '/en/motion') if motion else ('/', '/en')
-    html = html.replace('lang="es-AR"', 'lang="en"').replace('content="es_AR"', 'content="en_US"')
+    html = html.replace('property="og:locale:alternate" content="en_US"', 'property="og:locale:alternate" content="es_AR"')
+    html = html.replace('lang="es-AR"', 'lang="en"').replace('content="es_AR"', 'content="en_US"', 1)
     html = html.replace(f'content="{SITE}{es}"', f'content="{SITE}{en}"')
     html = html.replace(f'rel="canonical" href="{SITE}{es}"', f'rel="canonical" href="{SITE}{en}"')
     html = html.replace('href="/"', 'href="/en"').replace('href="/motion"', 'href="/en/motion"')
     html = html.replace('<span lang="es" aria-current="true" aria-label="Español">ES</span>',
-                        f'<a data-language href="{es}?lang=es" hreflang="es" lang="es" aria-label="Ver en español">ES</a>')
-    html = html.replace(f'<a data-language href="{en}?lang=en" hreflang="en" lang="en" aria-label="View in English">EN</a>',
+                        f'<a data-language href="{es}?lang=es" hreflang="es" lang="es" aria-label="ES · Ver en español">ES</a>')
+    html = html.replace(f'<a data-language href="{en}?lang=en" hreflang="en" lang="en" aria-label="EN · View in English">EN</a>',
                         '<span lang="en" aria-current="true" aria-label="English">EN</span>')
     html = html.replace('"assets/', '"/assets/')
     html = html.replace(', assets/', ', /assets/')
-    html = html.replace('Consulta%20desde%20el%20portfolio', 'Project%20inquiry')
-    html = re.sub(r'(https://wa.me/\d+\?text=)[^"]+', r'\1Hi%20Manny%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.', html)
+    html = contact_links(html, motion, english=True)
     html = html.replace('"jobTitle": "Filmmaker y motion designer"', '"jobTitle": "Filmmaker and motion designer"')
-    html = re.sub(r'(\d+) (?:trabajos|proyectos) ·', r'\1 projects ·', html)
-    html = re.sub(r'(\d+) piezas?(?=</span>)',
-                  lambda m: m[1] + (' item' if m[1] == '1' else ' items'), html)
     for es_text, en_text in TEXT.items():
         html = html.replace('>'+es_text+'<', '>'+en_text+'<').replace('="'+es_text+'"', '="'+en_text+'"')
         html = html.replace('>'+es_text+' <', '>'+en_text+' <')
-    match = re.search(r'id="archivo-data">([\s\S]*?)</script>', html)
-    data = json.loads(match[1])
-    for work in data.values():
-        work['kind'] = translate_kind(work['kind'])
-        if 'role' in work:
-            work['role'] = TEXT[work['role']]
-    html = html[:match.start(1)] + '\n' + json.dumps(data, ensure_ascii=False, indent=2) + '\n    ' + html[match.end(1):]
-    html = re.sub(r'(<span class="arch__kind">)([^<]+)(</span>)', lambda m: m[1]+translate_kind(m[2])+m[3], html)
-    html = html.replace('<!doctype html>', '<!doctype html>\n<!-- Generated by tools/english.py -->')
-    dest = ROOT / 'en' / source.name
-    dest.parent.mkdir(exist_ok=True)
-    dest.write_text(html)
+    def translate_schema(match):
+        entity = json.loads(match[1])
+        if entity['@type'] == 'CollectionPage':
+            entity.update(url=SITE+en, inLanguage='en', name=unescape(TEXT[entity['name']]))
+            entity['@id'] = SITE+en+'#portfolio'
+        return '<script type="application/ld+json">\n' + json.dumps(entity, ensure_ascii=False, indent=2) + '\n</script>'
+    html = re.sub(r'<script type="application/ld\+json">(.*?)</script>', translate_schema, html, flags=re.S)
+    return html
 
 if __name__ == '__main__':
-    build(False)
-    build(True)
+    from build import main
+    main()

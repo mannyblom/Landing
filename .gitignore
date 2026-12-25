@@ -11,3 +11,5 @@ node_modules/
 # Capturas de revisión
 shots/
 .env*
+
+__pycache__/

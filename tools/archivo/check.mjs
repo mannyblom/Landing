@@ -11,9 +11,10 @@ for (const [name, engine] of [['chromium', chromium], ['webkit', webkit]]) {
     p.on('pageerror', (e) => errors.push(e.message)); p.on('response', (r) => r.status() >= 400 && errors.push(r.status() + ' ' + r.url()));
     await p.goto(url); await p.waitForTimeout(2000);
     const st = () => p.evaluate(() => `${document.querySelector('[data-v-title]').textContent} ${document.querySelector('[data-v-count]').textContent} scroll=${Math.round(document.querySelector('[data-v-stage]').scrollLeft)} clips=${[...document.querySelectorAll('.viewer__slide video')].filter((v) => !v.paused).length}`);
+    await p.locator('[data-view="year"]').click();
     const log = [];
     for (const slug of slugs) {
-      const t = p.locator(`[data-arch="${slug}"]`); await t.scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
+      const t = p.locator(`.arch__year [data-arch="${slug}"]`); await t.scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
       if (w < 500) await t.tap(); else await t.click();
       await p.waitForTimeout(1800); log.push(await st());
       await p.locator('[data-v-next]').click(); await p.waitForTimeout(700);

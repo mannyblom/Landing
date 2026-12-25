@@ -1,7 +1,5 @@
 /* Enlaces internos (#trabajos, #servicios…): desplazamiento suave si el visitante no pidió
    movimiento reducido, y el foco pasa al destino para que el teclado siga desde ahí. */
-import { resolveTop } from './targets.js';
-
 export function initAnchors() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -15,9 +13,7 @@ export function initAnchors() {
 
     e.preventDefault();
     const behavior = reduce.matches ? 'auto' : 'smooth';
-    const top = resolveTop(target); // una pieza dentro de una sección fija tiene su propia posición
-    if (top !== null) window.scrollTo({ top, behavior });
-    else target.scrollIntoView({ behavior, block: 'start' });
+    target.scrollIntoView({ behavior, block: 'start' });
 
     if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`);
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');

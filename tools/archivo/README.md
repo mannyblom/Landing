@@ -21,20 +21,24 @@ npx playwright install chromium webkit   # solo para check.mjs
 2. **Tiras para elegir.** Un vistazo de cada trabajo con la última versión de cada video.
    `python3 strips.py work/<nombre>` y `node pages.mjs work/<nombre>` → `work/<nombre>/page-N.jpg`
 3. **Configuración.** En `work/<nombre>/config.json`, un trabajo por entrada:
-   `{"slug": "clan-eterea", "page": "film", "title": "Clan", "kind": "Fashion film · Etérea",
+   `{"slug": "clan-eterea", "page": "film", "category": "Moda", "title": "Clan", "kind": "Fashion film · Etérea",
    "src": [[17, "Reel"]], "n": 6}`. `src` son pares [índice del inventario, regex del nombre del
    archivo, cantidad opcional]; `n`, el total de piezas. `"bg": "#efefef"` para videos con transparencia.
 4. **Piezas.** `node build.mjs work/<nombre> [slug,slug]` → `work/<nombre>/out/<slug>/`
 5. **Revisar.** `node sheet.mjs work/<nombre> hoja.jpg slug slug ...` (cada pieza lleva su número).
 6. **Sumar a la web.** `python3 add.py work/<nombre> index.html 2025 slug slug ... [--sacar slug:02,05]`
-   (`motion.html` para Motion). Crea el año si no existe y actualiza el total.
+   (`motion.html` para Motion). Para Film usá un rubro de tools/catalog/film.json en category.
+   La herramienta valida el lote, copia las piezas y actualiza el catálogo y ambos idiomas.
+   Si la carpeta de destino existe, se detiene para evitar sobrescribirla.
 6b. **Imágenes fijas (opcional).** Para sumar fotogramas, un cuadro sobre blanco y un collage de tres
    a trabajos que ya están en la web: `work/<nombre>/stills.json` (ver el encabezado de `stills.mjs`),
    `node stills.mjs work/<nombre>`, revisar con `node sheetstills.mjs work/<nombre> hoja.jpg slug ...` y
    sumar con `python3 addstills.py work/<nombre> index.html slug ... [--sacar slug:f02]`. Descarta los
    cuadros con texto encima (`textiness.mjs`) y los parecidos a lo ya publicado.
 6c. **Quitar.** `python3 quitar.py index.html slug:3,5,12 ... [--todo slug]`: saca piezas por su número
-   en el visor (clips o imágenes), o el trabajo entero con `--todo` (queda en `work/guardado/`).
+   en el visor (clips o imágenes), o el trabajo entero con `--todo` del catálogo. Los archivos quedan en assets y siguen accesibles por URL.
+   Si el trabajo aparece en destacados o servicios, actualizá primero data-example en la plantilla.
+   Revisá los sobrantes con `python3 ../media.py` antes de retirar archivos de la web.
 7. **Probar.** Con la web local en el puerto 4173: `node check.mjs http://127.0.0.1:4173/ slug slug`
 
 ## Criterios

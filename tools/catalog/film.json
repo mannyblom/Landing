@@ -1,0 +1,3060 @@
+{
+  "erre-aw26": {
+    "title": "Erre Jeans",
+    "kind": "Fashion film · AW26",
+    "year": 2026,
+    "href": "https://www.instagram.com/p/DXIK0MlCf7O/",
+    "category": "Moda",
+    "poster": "assets/films/erre-aw26-poster.jpg",
+    "preview": "assets/films/erre-aw26.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "ig01.webp",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "src": "ig02.webp",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "src": "ig03.webp",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "src": "ig04.webp",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "src": "ig05.webp",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "src": "ig06.webp",
+        "w": 720,
+        "h": 900
+      }
+    ]
+  },
+  "maycla-aw26": {
+    "title": "Maycla",
+    "kind": "Fashion film · AW26",
+    "year": 2026,
+    "href": "https://www.instagram.com/p/DWzYbK3jRAm/",
+    "category": "Moda",
+    "cover": "01.webp",
+    "priority": 6,
+    "poster": "assets/films/maycla-aw26-poster.jpg",
+    "preview": "assets/films/maycla-aw26.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "ig01.webp",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "src": "ig02.webp",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "src": "ig03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "ig04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "ig05.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "af-jeans-aw26": {
+    "title": "AF Jeans",
+    "kind": "Fashion film · AW26",
+    "year": 2026,
+    "href": "",
+    "category": "Moda",
+    "cover": "02.webp",
+    "priority": 4,
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "clan-2026": {
+    "title": "Clan",
+    "kind": "Fashion films · Point One y Habit the Skin",
+    "year": 2026,
+    "href": "",
+    "category": "Moda",
+    "cover": "08.webp",
+    "priority": 1,
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "07.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "07.mp4"
+      },
+      {
+        "src": "08.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "08.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "patio-olmos-aw26": {
+    "title": "Patio Olmos",
+    "kind": "Film de campaña · AW26",
+    "year": 2026,
+    "href": "",
+    "category": "Marcas y productos",
+    "cover": "06.webp",
+    "priority": 5,
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "claudia-arias-verano": {
+    "title": "Claudia Arias",
+    "kind": "Fashion film · Verano",
+    "year": 2026,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      }
+    ]
+  },
+  "mythos-ss27": {
+    "title": "Mythos",
+    "kind": "Film de producto · SS27",
+    "year": 2026,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "patopampa-dia-del-padre": {
+    "title": "Patopampa",
+    "kind": "Fashion film · Día del Padre",
+    "year": 2026,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "patopampa-fiestas-felpa": {
+    "title": "Patopampa",
+    "kind": "Fashion film · Fiestas y Felpa",
+    "year": 2026,
+    "href": "",
+    "category": "Moda",
+    "cover": "01.webp",
+    "priority": 2,
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "patio-olmos-pv26": {
+    "title": "Patio Olmos",
+    "kind": "Film de campaña · PV26",
+    "year": 2026,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "hilando-al-sur": {
+    "title": "Hilando al Sur",
+    "kind": "Fashion film",
+    "year": 2026,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "piccola-don-luis": {
+    "title": "Piccola Don Luis",
+    "kind": "Film de campaña",
+    "year": 2026,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "daswork": {
+    "title": "Daswork",
+    "kind": "Film de producto",
+    "year": 2026,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "fanfarron": {
+    "title": "Fanfarrón",
+    "kind": "Film gastronómico",
+    "year": 2026,
+    "href": "",
+    "category": "Gastronomía",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "brunch-and-love": {
+    "title": "Brunch & Love",
+    "kind": "Film de evento",
+    "year": 2026,
+    "href": "",
+    "category": "Eventos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "la-rosella": {
+    "title": "La Rosella",
+    "kind": "Film de evento",
+    "year": 2026,
+    "href": "",
+    "category": "Eventos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "jb-sur-saint-jordi": {
+    "title": "JB Sur",
+    "kind": "Film de arquitectura · Saint Jordi",
+    "year": 2026,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "cover": "04.webp",
+    "priority": 3,
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      }
+    ]
+  },
+  "jb-sur-canitas": {
+    "title": "JB Sur",
+    "kind": "Film de arquitectura · Cañitas y Nueva Córdoba",
+    "year": 2026,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      }
+    ]
+  },
+  "jb-sur-hyrin": {
+    "title": "JB Sur",
+    "kind": "Film de arquitectura · Hyrin",
+    "year": 2026,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "jb-sur-estudio-mondejar": {
+    "title": "JB Sur",
+    "kind": "Film · Estudio Mondejar",
+    "year": 2026,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "banado-la-estrella": {
+    "title": "Bañado La Estrella",
+    "kind": "Registro personal · Formosa",
+    "year": 2025,
+    "href": "https://www.instagram.com/reel/DRLLaEejSiX/",
+    "category": "Turismo y paisajes",
+    "poster": "assets/films/banado-la-estrella-poster.jpg",
+    "preview": "assets/films/banado-la-estrella.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 640,
+        "h": 336,
+        "video": "01.mp4"
+      }
+    ]
+  },
+  "level-six-aw25": {
+    "title": "Level Six",
+    "kind": "Fashion film · AW25",
+    "year": 2025,
+    "href": "https://www.instagram.com/p/DRAwSy0DRnZ/",
+    "category": "Moda",
+    "poster": "assets/films/level-six-aw25-poster.jpg",
+    "preview": "assets/films/level-six-aw25.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 900,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 900,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "06.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "07.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "08.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "level-six-latido-sur": {
+    "title": "Level Six",
+    "kind": "Latido sur",
+    "year": 2025,
+    "href": "https://www.instagram.com/p/DLTc9iQx9fd/",
+    "category": "Moda",
+    "poster": "assets/films/level-six-latido-sur-poster.jpg",
+    "preview": "assets/films/level-six-latido-sur.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 959,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 959,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 959,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1080,
+        "h": 1438
+      },
+      {
+        "src": "05.webp",
+        "w": 1080,
+        "h": 1438
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 959,
+        "video": "06.mp4"
+      },
+      {
+        "src": "07.webp",
+        "w": 1080,
+        "h": 1438
+      },
+      {
+        "src": "08.webp",
+        "w": 720,
+        "h": 959,
+        "video": "08.mp4"
+      }
+    ]
+  },
+  "yazuka-yzk24": {
+    "title": "Yazuka",
+    "kind": "Film de campaña · YZK24",
+    "year": 2025,
+    "href": "https://www.instagram.com/p/DE3eR9nRvaZ/",
+    "category": "Marcas y productos",
+    "poster": "assets/films/yazuka-yzk24-poster.jpg",
+    "preview": "assets/films/yazuka-yzk24.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 900,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 900,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 900,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 900,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "07.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "08.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "abstracta-ss25": {
+    "title": "Abstracta",
+    "kind": "Un amor de verano eterno · SS25",
+    "year": 2025,
+    "href": "https://www.instagram.com/p/DEVuaRgxj3K/",
+    "category": "Moda",
+    "poster": "assets/films/abstracta-ss25-poster.jpg",
+    "preview": "assets/films/abstracta-ss25.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 900,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 900,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "05.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 900,
+        "video": "06.mp4"
+      },
+      {
+        "src": "07.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "clan-eterea": {
+    "title": "Clan",
+    "kind": "Fashion film · Etérea",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "erre-pv25": {
+    "title": "Erre",
+    "kind": "Fashion film · PV25/26",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "level-six-pv25": {
+    "title": "Level Six",
+    "kind": "Fashion film · Primavera Verano",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "patopampa-invierno-25": {
+    "title": "Patopampa",
+    "kind": "Fashion film · Invierno 25",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "patopampa-alto-invierno": {
+    "title": "Patopampa",
+    "kind": "Fashion film · Alto Invierno",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "patopampa-alto-verano": {
+    "title": "Patopampa",
+    "kind": "Fashion film · Alto Verano y Navidad",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "jb-sur": {
+    "title": "JB Sur",
+    "kind": "Film de arquitectura · Saint Jordi",
+    "year": 2025,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "clan-essential-aw25": {
+    "title": "Clan",
+    "kind": "Fashion film · Essential AW25",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "clan-outdoor-los-gigantes": {
+    "title": "Clan",
+    "kind": "Fashion film · Outdoor Los Gigantes",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "clan-liquid": {
+    "title": "Clan",
+    "kind": "Fashion film · Liquid",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "clan-deportes-2025": {
+    "title": "Clan",
+    "kind": "Fashion films · On the Line, Tenis, Run & Fun y Pilates",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "dromo-2025": {
+    "title": "Dromo",
+    "kind": "Fashion film · Drops 01, 02 y 04",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "uttzia-2025": {
+    "title": "Uttzia",
+    "kind": "Fashion film · Drops 01, 02 y 03",
+    "year": 2025,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "casa-doce": {
+    "title": "Casa Doce",
+    "kind": "Film de interiorismo",
+    "year": 2025,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "casa-foa-2025": {
+    "title": "Casa FOA",
+    "kind": "Edición Academia Village",
+    "year": 2025,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "parfumerier-olmos": {
+    "title": "Parfumerier",
+    "kind": "Film institucional · Patio Olmos",
+    "year": 2025,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "tacataca-2025": {
+    "title": "Taca Taca",
+    "kind": "Film de turismo · El Durazno y Hotel VCP",
+    "year": 2025,
+    "href": "",
+    "category": "Turismo y paisajes",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "dolores-reynal-2024": {
+    "title": "Dolores Reynal",
+    "kind": "Fashion film · La Cumbre",
+    "year": 2024,
+    "href": "https://www.instagram.com/p/DBMRnXox9RN/",
+    "category": "Moda",
+    "poster": "assets/films/dolores-reynal-2024-380.jpg",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 900,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 900,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "06.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "07.webp",
+        "w": 720,
+        "h": 900,
+        "video": "07.mp4"
+      }
+    ]
+  },
+  "denim-studio": {
+    "title": "Denim Studio",
+    "kind": "Film y edición · Tejano Stores",
+    "year": 2024,
+    "href": "https://www.instagram.com/p/C_eJJ3lRWxk/",
+    "category": "Moda",
+    "poster": "assets/films/denim-studio-380.jpg",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 900,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 900,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "06.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "07.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "08.webp",
+        "w": 720,
+        "h": 900,
+        "video": "08.mp4"
+      }
+    ]
+  },
+  "hielo-y-aventura": {
+    "title": "Hielo y Aventura",
+    "role": "Filmación y edición",
+    "kind": "Con Outdoor Partners · El Calafate",
+    "year": 2024,
+    "href": "https://www.instagram.com/p/C9dfBktRSIg/",
+    "category": "Turismo y paisajes",
+    "poster": "assets/films/hielo-y-aventura-poster.jpg",
+    "preview": "assets/films/hielo-y-aventura.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 900,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 900,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "05.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 900,
+        "video": "06.mp4"
+      },
+      {
+        "src": "07.webp",
+        "w": 720,
+        "h": 900,
+        "video": "07.mp4"
+      },
+      {
+        "src": "08.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "clan-ss24": {
+    "title": "Clan",
+    "kind": "Essence · SS24",
+    "year": 2024,
+    "href": "https://www.instagram.com/p/C6KW3wyR9rB/",
+    "category": "Moda",
+    "poster": "assets/films/clan-ss24-poster.jpg",
+    "preview": "assets/films/clan-ss24.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 899,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 900,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "07.webp",
+        "w": 720,
+        "h": 899,
+        "video": "07.mp4"
+      }
+    ]
+  },
+  "casa-foa-2024": {
+    "title": "Casa FOA",
+    "kind": "Edición Pocito",
+    "year": 2024,
+    "href": "",
+    "category": "Arquitectura e interiores",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "07.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "07.mp4"
+      }
+    ]
+  },
+  "21-de-septiembre-2024": {
+    "title": "21 de Septiembre",
+    "kind": "Film de campaña · Uniformes",
+    "year": 2024,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "abstracta-2024": {
+    "title": "Abstracta",
+    "kind": "Fashion film · 2024",
+    "year": 2024,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "af-oi24": {
+    "title": "AF Jeans",
+    "kind": "Fashion film · OI24",
+    "year": 2024,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      }
+    ]
+  },
+  "clan-2024": {
+    "title": "Clan",
+    "kind": "Fashion films · 2024",
+    "year": 2024,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      },
+      {
+        "src": "07.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "07.mp4"
+      },
+      {
+        "src": "08.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "08.mp4"
+      }
+    ]
+  },
+  "gonorth-oi24": {
+    "title": "GoNorth",
+    "kind": "Fashion film · OI24",
+    "year": 2024,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "miadenim-oi24": {
+    "title": "Mia Denim",
+    "kind": "Fashion film · OI24",
+    "year": 2024,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "ncs-2024": {
+    "title": "NCS",
+    "kind": "Fashion film · En foco",
+    "year": 2024,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "vaires-2024": {
+    "title": "Vaires",
+    "kind": "Fashion film · 2024",
+    "year": 2024,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "vas-2024": {
+    "title": "VAS",
+    "kind": "Film institucional",
+    "year": 2024,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "04.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 608
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 608
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ]
+  },
+  "bresh-2024": {
+    "title": "Bresh",
+    "kind": "Cobertura · Cosquín Rock y Plaza de la Música",
+    "year": 2024,
+    "href": "",
+    "category": "Eventos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      },
+      {
+        "src": "06.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "06.mp4"
+      }
+    ]
+  },
+  "sierra-2024": {
+    "title": "Sierra",
+    "kind": "Film de evento · Showroom",
+    "year": 2024,
+    "href": "",
+    "category": "Eventos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "02.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "02.mp4"
+      },
+      {
+        "src": "03.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "03.mp4"
+      },
+      {
+        "src": "04.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "04.mp4"
+      },
+      {
+        "src": "05.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "05.mp4"
+      }
+    ]
+  },
+  "clan-oi23": {
+    "title": "Clan",
+    "kind": "The Future Is Now · OT/INV 23",
+    "year": 2023,
+    "href": "https://www.instagram.com/reel/CryaOJcA-w2/",
+    "category": "Moda",
+    "poster": "assets/films/clan-oi23-poster.jpg",
+    "preview": "assets/films/clan-oi23.mp4",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      }
+    ]
+  },
+  "dromo-ss2324": {
+    "title": "Dromo",
+    "kind": "Fashion film · SS23/24",
+    "year": 2023,
+    "href": "",
+    "category": "Moda",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 608
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "cordoba-shopping-2023": {
+    "title": "Córdoba Shopping",
+    "kind": "Film de campaña · 2023",
+    "year": 2023,
+    "href": "",
+    "category": "Marcas y productos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 800,
+        "video": "01.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "cafe-de-popolo-2023": {
+    "title": "Café de Pópolo",
+    "kind": "Film gastronómico",
+    "year": 2023,
+    "href": "",
+    "category": "Gastronomía",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "selah-2023": {
+    "title": "Selah",
+    "kind": "Film gastronómico",
+    "year": 2023,
+    "href": "",
+    "category": "Gastronomía",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 720,
+        "h": 1280,
+        "video": "01.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  },
+  "tedx-cordoba-2023": {
+    "title": "TEDx Córdoba",
+    "kind": "Cobertura de evento",
+    "year": 2023,
+    "href": "",
+    "category": "Eventos",
+    "items": [
+      {
+        "src": "01.webp",
+        "w": 1280,
+        "h": 720,
+        "video": "01.mp4"
+      },
+      {
+        "src": "f01.webp",
+        "w": 1080,
+        "h": 608
+      },
+      {
+        "src": "f02.webp",
+        "w": 1080,
+        "h": 608
+      },
+      {
+        "src": "f03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "f04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "g01.webp",
+        "w": 1080,
+        "h": 1440
+      }
+    ]
+  }
+}

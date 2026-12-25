@@ -6,22 +6,14 @@ import { initContact } from './contact.js';
 import { initAnchors } from './anchors.js';
 import { initHero } from './hero.js';
 import { initTransition } from './transition.js';
-import { initFilms } from './films.js';
 import { initArchive, initArchiveMotion } from './archive.js';
 import { initShowreelPlayback, initShowreelMotion } from './showreel.js';
-import { initWorks } from './works.js';
 import { initStatement } from './statement.js';
 import { initMarquee } from './marquee.js';
 
 const root = document.documentElement;
 const { gsap, ScrollTrigger, SplitText, Observer } = window;
 const ready = () => root.classList.add('is-ready');
-// Sin movimiento nada arranca solo: los videos quedan en su póster (los de Motion, con controles).
-const still = () => {
-  ready();
-  document.querySelectorAll('.work__media video').forEach((video) => { video.controls = true; });
-};
-
 initNav(gsap);
 initTransition(gsap);
 initClock();
@@ -31,17 +23,14 @@ initShowreelPlayback();
 initAnchors();
 
 if (!gsap || !ScrollTrigger || !SplitText || !Observer) {
-  still();
+  ready();
 } else {
   gsap.registerPlugin(ScrollTrigger, SplitText, Observer);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   const MOTION = '(prefers-reduced-motion: no-preference)';
   const FINE = '(hover: hover) and (pointer: fine)';
-  // Las secciones fijas (Films y Motion) necesitan lugar: ancho de escritorio y una ventana no muy baja.
-  const WIDE = '(min-width: 1024px) and (min-height: 700px)';
-
-  if (!window.matchMedia(MOTION).matches) still();
+  if (!window.matchMedia(MOTION).matches) ready();
 
   // Se espera a la tipografía (máximo 1,5 s) para medir y partir el texto con la fuente real.
   const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -49,17 +38,6 @@ if (!gsap || !ScrollTrigger || !SplitText || !Observer) {
 
   Promise.race([fonts, timeout]).then(() => {
     const mm = gsap.matchMedia();
-
-    // Las secciones fijas van primero: al fijarse cambian el alto de la página y lo demás se mide después.
-    mm.add({ motion: MOTION, wide: WIDE, fine: FINE }, (ctx) => {
-      const { motion, wide, fine } = ctx.conditions;
-      if (!motion) return undefined;
-      const cleanups = [
-        initFilms({ gsap, ScrollTrigger, Observer, pinned: wide, fine }),
-        initWorks({ gsap, ScrollTrigger, pinned: wide, fine }),
-      ];
-      return () => cleanups.forEach((fn) => typeof fn === 'function' && fn());
-    });
 
     mm.add({ motion: MOTION, fine: FINE }, (ctx) => {
       const { motion, fine } = ctx.conditions;

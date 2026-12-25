@@ -3,7 +3,7 @@
 // que tengan cuadros oscuros o con texto en cualquier punto de sus 4 s. Reemplaza los archivos en la
 // web (mismo nombre) y actualiza el JSON del visor.
 // Uso: node cambiar.mjs <trabajo> <index.html|motion.html> slug:2 slug:1,4 ... [--con-texto]
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs'; import path from 'node:path'; import sharp from 'sharp';
 sharp.cache(false); // los temporales se reutilizan con el mismo nombre: sin caché, cada lectura es la real
 import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
@@ -35,8 +35,9 @@ async function clipOk(file, t) {
   }
   return sc;
 }
-const page = path.join(SITE, PAGE); let html = fs.readFileSync(page, 'utf8');
-const m = html.match(/id="archivo-data">([\s\S]*?)<\/script>/); const data = JSON.parse(m[1]);
+const catalog = { 'index.html': 'film', 'motion.html': 'motion' }[PAGE];
+const data = JSON.parse(fs.readFileSync(path.join(SITE, 'tools/catalog', catalog + '.json'), 'utf8'));
+
 for (const spec of specs) {
   const [slug, nums] = spec.split(':'); const out = `${WORK}/out/${slug}`;
   const built = JSON.parse(fs.readFileSync(`${out}/items.json`));
@@ -71,5 +72,5 @@ for (const spec of specs) {
   }
   fs.writeFileSync(`${out}/items.json`, JSON.stringify(built, null, 1));
 }
-html = html.replace(m[1], '\n' + JSON.stringify(data, null, 2) + '\n    ');
-fs.writeFileSync(page, html); fs.rmSync(tmp, { recursive: true, force: true });
+execFileSync('python3', [path.join(SITE, 'tools/archivo/catalogo.py'), PAGE], { input: JSON.stringify(data) });
+fs.rmSync(tmp, { recursive: true, force: true });
